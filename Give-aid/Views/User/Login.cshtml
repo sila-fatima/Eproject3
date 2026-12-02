@@ -1,0 +1,70 @@
+﻿@model Give_aid.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Give Aid</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+</head>
+<body>
+
+
+<main class="auth-card">
+  <div class="auth-body">
+    <h1 class="h4 mb-1">Welcome back</h1>
+    <p class="small mb-4" style="opacity:.8">Sign in to continue to your account.</p>
+
+    <form id="login-form" asp-action="Login" method="post">
+      <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+      <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input asp-for="Email" class="form-control" placeholder="you@example.com" />
+        </div>
+        <span asp-validation-for="Email" class="text-danger small"></span>
+      </div>
+
+      <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input asp-for="Password" type="password" id="login-password" class="form-control" placeholder="Your password" />
+          <span class="input-group-text toggle-pw" data-target="login-password" role="button" tabindex="0" aria-label="Show password">
+            <i class="bi bi-eye"></i>
+          </span>
+        </div>
+        <span asp-validation-for="Password" class="text-danger small"></span>
+      </div>
+
+      <button type="submit" class="btn btn-accent w-100">Sign in</button>
+    </form>
+
+    <p class="text-center small mt-4 mb-0">
+      New here? <a asp-controller="User" asp-action="Create">Create an account</a>
+    </p>
+  </div>
+</main>
+    @if (ViewBag.Error != null)
+    {
+        <script>
+                alert('@ViewBag.Error');
+        </script>
+    }
+
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <partial name="_ValidationScriptsPartial" />
+        <script src="~/js/Login.js" asp-append-version="true"></script>
+    </body>
+</html>

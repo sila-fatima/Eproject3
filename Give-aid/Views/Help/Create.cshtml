@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Contact Page";
+}
+@if (TempData["Success"] != null)
+{
+    <script>
+        alert('@TempData["Success"]');
+    </script>
+}
+<section class="ftco-section contact-section ftco-degree-bg">
+    <div class="container">
+        <div class="row d-flex mb-5 contact-info">
+            <div class="col-md-12 mb-4">
+                <h2 class="h4">Contact Information</h2>
+            </div>
+            <div class="w-100"></div>
+            <div class="col-md-3">
+                <p><span>Address:</span> 198 West 21th Street, Suite 721 Karachi Pakistan</p>
+            </div>
+            <div class="col-md-3">
+                <p><span>Phone:</span> <a href="tel://1234567920">+92 320 567 8907</a></p>
+            </div>
+            <div class="col-md-3">
+                <p><span>Email:</span> <a href="mailto:giveaid@gmail.com">info@yoursite.com</a></p>
+            </div>
+            <div class="col-md-3">
+                <p><span>Website</span> <a href="#">giveaid.com</a></p>
+            </div>
+        </div>
+        <div class="row block-9">
+            <div class="col-md-6 pr-md-5">
+                <h4 class="mb-4">Do you have any questions?</h4>
+                @model Give_aid.Models.Help
+
+                <form asp-action="Create" asp-controller="Help" method="post">
+                   
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <input asp-for="Name" class="form-control" placeholder="Your Name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input asp-for="Email" type="email" class="form-control" placeholder="Your Email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input asp-for="Contact" type="tel" class="form-control" placeholder="Contact" />
+                        <span asp-validation-for="Contact" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea asp-for="Message" cols="30" rows="7" class="form-control" placeholder="Message"></textarea>
+                        <span asp-validation-for="Message" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="submit" value="Send Message" class="btn btn-primary py-3 px-5" />
+                    </div>
+                </form>
+
+
+
+
+            </div>
+
+            <div class="col-md-6" id="map"></div>
+        </div>
+    </div>
+</section>

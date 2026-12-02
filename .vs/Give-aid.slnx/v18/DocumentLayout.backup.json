@@ -1,0 +1,425 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\models\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\models\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\user\\userlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\user\\userlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\help\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\help\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\help\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\help\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\controllers\\helpcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\controllers\\helpcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\shared\\_layout2.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\shared\\_layout2.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\models\\help.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\models\\help.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\wwwroot\\js\\google-map.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\wwwroot\\js\\google-map.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\adminhome\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\adminhome\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\admin\\login2.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\admin\\login2.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\wwwroot\\layout2asset\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\wwwroot\\layout2asset\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\user\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\user\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\controllers\\adminhomecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\controllers\\adminhomecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\models\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\models\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\user\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\user\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\views\\user\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\views\\user\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|c:\\users\\zbook\\source\\repos\\give-aid\\give-aid\\wwwroot\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F3E0309E-032D-8AD2-750F-CA92AE768FBD}|Give-aid\\Give-aid.csproj|solutionrelative:give-aid\\wwwroot\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Event.cs",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Models\\Event.cs",
+              "RelativeDocumentMoniker": "Give-aid\\Models\\Event.cs",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Models\\Event.cs",
+              "RelativeToolTip": "Give-aid\\Models\\Event.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T05:43:00.665Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Userlist.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\User\\Userlist.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\User\\Userlist.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\User\\Userlist.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\User\\Userlist.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:17:13.666Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Login2.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Admin\\Login2.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\Admin\\Login2.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Admin\\Login2.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\Admin\\Login2.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T21:22:46.252Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_layout2.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Shared\\_layout2.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\Shared\\_layout2.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Shared\\_layout2.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\Shared\\_layout2.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAwBkAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T21:29:29.387Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Help.cs",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Models\\Help.cs",
+              "RelativeDocumentMoniker": "Give-aid\\Models\\Help.cs",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Models\\Help.cs",
+              "RelativeToolTip": "Give-aid\\Models\\Help.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAcwA4AAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T00:17:47.813Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Help\\Index.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\Help\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Help\\Index.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\Help\\Index.cshtml",
+              "ViewState": "AgIAACUAAAAAAAAAAAAAwD0AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T00:29:32.927Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T21:22:49.716Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Give-aid\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Give-aid\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAowBsAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T21:14:59.616Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Help\\Create.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\Help\\Create.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Help\\Create.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\Help\\Create.cshtml",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAAEIAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:57:53.417Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HelpController.cs",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Controllers\\HelpController.cs",
+              "RelativeDocumentMoniker": "Give-aid\\Controllers\\HelpController.cs",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Controllers\\HelpController.cs",
+              "RelativeToolTip": "Give-aid\\Controllers\\HelpController.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAADwvy8AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:56:22.74Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "Give-aid\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Controllers\\UserController.cs",
+              "RelativeToolTip": "Give-aid\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAqwGEAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T18:15:43.719Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Give-aid\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Models\\User.cs",
+              "RelativeToolTip": "Give-aid\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T00:21:32.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "google-map.js",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\wwwroot\\js\\google-map.js",
+              "RelativeDocumentMoniker": "Give-aid\\wwwroot\\js\\google-map.js",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\wwwroot\\js\\google-map.js",
+              "RelativeToolTip": "Give-aid\\wwwroot\\js\\google-map.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-01T23:54:33.46Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAALcAAAAAAAAAAAAAAMMAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T18:45:38.958Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\AdminHome\\Index.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\AdminHome\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\AdminHome\\Index.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\AdminHome\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T22:35:24.252Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAI0BAAAAAAAAAAAAwKgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T21:28:59.903Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\User\\Login.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\User\\Login.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\User\\Login.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\User\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADkAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T18:06:34.377Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "style.css",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\wwwroot\\layout2asset\\css\\style.css",
+              "RelativeDocumentMoniker": "Give-aid\\wwwroot\\layout2asset\\css\\style.css",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\wwwroot\\layout2asset\\css\\style.css",
+              "RelativeToolTip": "Give-aid\\wwwroot\\layout2asset\\css\\style.css",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAAAF0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-01T23:04:45.595Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "AdminHomeController.cs",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Controllers\\AdminHomeController.cs",
+              "RelativeDocumentMoniker": "Give-aid\\Controllers\\AdminHomeController.cs",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Controllers\\AdminHomeController.cs",
+              "RelativeToolTip": "Give-aid\\Controllers\\AdminHomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T22:35:14.685Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T21:22:51.908Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Models\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "Give-aid\\Models\\LoginViewModel.cs",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Models\\LoginViewModel.cs",
+              "RelativeToolTip": "Give-aid\\Models\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T18:08:26.192Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\User\\Create.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\User\\Create.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\User\\Create.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\User\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T20:55:34.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\User\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Give-aid\\Views\\User\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Views\\User\\Edit.cshtml",
+              "RelativeToolTip": "Give-aid\\Views\\User\\Edit.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAABwAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T20:49:04.586Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Program.cs",
+              "RelativeDocumentMoniker": "Give-aid\\Program.cs",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\Program.cs",
+              "RelativeToolTip": "Give-aid\\Program.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAABsAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T18:13:26.497Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Login.js",
+              "DocumentMoniker": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\wwwroot\\js\\Login.js",
+              "RelativeDocumentMoniker": "Give-aid\\wwwroot\\js\\Login.js",
+              "ToolTip": "C:\\Users\\ZBook\\source\\repos\\Give-aid\\Give-aid\\wwwroot\\js\\Login.js",
+              "RelativeToolTip": "Give-aid\\wwwroot\\js\\Login.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-30T18:03:12.161Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
