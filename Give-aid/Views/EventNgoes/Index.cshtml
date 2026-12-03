@@ -1,0 +1,63 @@
+@model IEnumerable<Give_aid.Models.EventNgo>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<section class="ftco-section bg-light py-4">
+    <div class="container">
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <h4>No Events available right now.</h4>
+                <p class="text-muted">Please check back soon.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 mb-4">
+                        <div class="p-4 shadow-sm rounded bg-white h-100">
+
+                            <img src="@(string.IsNullOrEmpty(item.Image) ? "/images/event-1.jpg" : item.Image)"
+                                 alt="@item.Title"
+                                 style="float: left; width: 200px; height: 220px; object-fit: cover; margin-right: 20px; margin-bottom: 12px; border-radius: 6px;" />
+
+                            <div style="margin-top: 0; padding-top: 0;">
+                                <h3 class="h4 mb-2"><a href="#" class="text-dark">@item.Title</a></h3>
+
+                                <div class="text-muted small mb-2">
+                                    <span class="icon-calendar mr-1"></span> @item.Date
+                                </div>
+
+                                <p class="small text-muted mb-3">
+                                    <span class="d-block"><i class="icon-person mr-1"></i> @item.People Expected</span>
+                                    <span class="d-block"><i class="icon-map-o mr-1"></i> @item.Address</span>
+                                </p>
+
+                                <p style="line-height: 1.7; color: #555;">
+                                    @item.Description
+                                </p>
+                            </div>
+
+                            <div style="clear: both;"></div>
+
+                            <div class="mt-4 d-flex justify-content-end">
+                                @if (item.Date > DateTime.Now && item.People > 0)
+                                {
+                                    <a asp-controller="Volunteer" asp-action="Create" asp-route-eventId="@item.Id"
+                                       class="btn btn-primary btn-sm px-4 py-2 font-weight-bold fw-bold shadow-sm">
+                                        Join Event <i class="ion-ios-arrow-forward ml-1 ms-1"></i>
+                                    </a>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

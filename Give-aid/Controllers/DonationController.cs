@@ -14,17 +14,19 @@ namespace Give_aid.Controllers
             _context = context;
         }
 
-        // USER SIDE: GET /Donation/Create?causeId=1 (or /Donation/Create from navbar)
+    
+        private ContentResult LoginAlertRedirect()
+        {
+            var loginUrl = Url.Action("Login", "User");
+            return Content(
+                $"<script>alert('Please log in first to make a donation.'); window.location.href = '{loginUrl}';</script>",
+                "text/html");
+        }
+
+        
         [HttpGet]
         public IActionResult Create(int? causeId)
         {
-            var userId = HttpContext.Session.GetInt32("UserId");
-            if (userId == null)
-            {
-                TempData["Error"] = "Please log in first to make a donation.";
-                return RedirectToAction("Login", "User");
-            }
-
             ViewBag.Causes = new SelectList(_context.Causes.ToList(), "Id", "Cause_Name", causeId);
             var model = new Donation
             {
@@ -33,15 +35,14 @@ namespace Give_aid.Controllers
             return View(model);
         }
 
-        // USER SIDE: POST /Donation/Create
+       
         [HttpPost]
         public IActionResult Create(Donation donation)
         {
             var userId = HttpContext.Session.GetInt32("UserId");
             if (userId == null)
             {
-                TempData["Error"] = "Please log in first to make a donation.";
-                return RedirectToAction("Login", "User");
+                return LoginAlertRedirect();
             }
 
             donation.User_Id = userId.Value;
@@ -63,7 +64,7 @@ namespace Give_aid.Controllers
             return RedirectToAction("Index", "Cause");
         }
 
-        // ADMIN SIDE: GET /Donation/Admin?causeId=1 (or /Donation/Admin for all)
+        
         [HttpGet]
         public IActionResult Admin(int? causeId)
         {
@@ -86,7 +87,7 @@ namespace Give_aid.Controllers
             return View(donations);
         }
 
-        // ADMIN SIDE: POST /Donation/Delete
+       
         [HttpPost]
         public IActionResult Delete(int id, int? causeId)
         {

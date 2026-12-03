@@ -78,44 +78,48 @@ namespace Give_aid.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit(Cause cause, IFormFile? ImageFile)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(EventNgo eventngo, IFormFile? image)
         {
-            var existingCause = _context.Causes.Find(cause.Id);
-            if (existingCause == null)
+            var existingevent = await _context.Events.AsNoTracking().FirstOrDefaultAsync(e => e.Id == eventngo.Id);
+            if (existingevent == null)
             {
-                TempData["Error"] = "Cause not found.";
-                return RedirectToAction("Admin");
+                TempData["Error"] = "Event not found.";
+                return RedirectToAction("Admin", "EventNgoes");
             }
 
-            if (string.IsNullOrWhiteSpace(cause.Cause_Name))
+            ModelState.Remove("Image");
+            
+
+            if (image != null && image.Length > 0)
             {
-                ModelState.AddModelError("Cause_Name", "Please enter the cause.");
-                cause.Image = existingCause.Image;
-                return View(cause);
-            }
-
-            existingCause.Cause_Name = cause.Cause_Name;
-
-            if (ImageFile != null && ImageFile.Length > 0)
-            {
-                var uploadsFolder = Path.Combine(_env.WebRootPath, "images");
-                Directory.CreateDirectory(uploadsFolder);
-
-                var uniqueFileName = Guid.NewGuid().ToString() + "_" + ImageFile.FileName;
-                var filePath = Path.Combine(uploadsFolder, uniqueFileName);
-
-                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                var uploadfolder = Path.Combine(_env.WebRootPath, "images");
+                Directory.CreateDirectory(uploadfolder);
+                var filename = Guid.NewGuid().ToString() + "_" + image.FileName;
+                var filepath = Path.Combine(uploadfolder, filename);
+                using (var fileStream = new FileStream(filepath, FileMode.Create))
                 {
-                    ImageFile.CopyTo(fileStream);
+                    await image.CopyToAsync(fileStream);
                 }
-
-                existingCause.Image = "/images/" + uniqueFileName;
+                eventngo.Image = "/images/" + filename;
+            }
+            else
+            {
+                eventngo.Image = existingevent.Image; 
             }
 
-            _context.SaveChanges();
-            TempData["Success"] = "Cause updated successfully!";
-            return RedirectToAction("Admin");
+            if (ModelState.IsValid)
+            {
+                _context.Update(eventngo);
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Changes Made Successfully";
+                return RedirectToAction("Admin", "EventNgoes");
+            }
+
+            TempData["Error"] = "Something went wrong";
+            return View(eventngo);
         }
+
 
         [HttpPost]
         public IActionResult Delete(int id)

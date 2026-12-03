@@ -35,6 +35,7 @@ public class UserController : Controller
             HttpContext.Session.SetInt32("UserId", user.Id);
             HttpContext.Session.SetString("UserName", user.Name);
             HttpContext.Session.SetString("UserEmail", user.Email);
+            HttpContext.Session.SetString("Contact", user.Contact);
             HttpContext.Session.SetString("UserRole", user.UserRole);
 
             return RedirectToAction("Index", "Home");
@@ -86,6 +87,7 @@ public IActionResult Create()
         _context.SaveChanges();
         HttpContext.Session.SetString("UserName", user.Name);
         HttpContext.Session.SetString("UserEmail", user.Email);
+        HttpContext.Session.SetString("Contact", user.Contact);
         return RedirectToAction("Index", "Home");
 
     }

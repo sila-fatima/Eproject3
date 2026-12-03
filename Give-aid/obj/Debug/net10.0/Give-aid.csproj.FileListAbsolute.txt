@@ -37,7 +37,6 @@ C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\compressed\aakhc
 C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\compressed\n0a97d2zqx-{0}-7skra2jjia-7skra2jjia.gz
 C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\compressed\ju9qnv85xz-{0}-vg6ahl3tca-vg6ahl3tca.gz
 C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\compressed\msnv59ipmg-{0}-zw1ph28e74-zw1ph28e74.gz
-C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\compressed\fsv0dfe1lm-{0}-7v6s2j5g3u-7v6s2j5g3u.gz
 C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\compressed\521fxikghx-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\compressed\e1e1aknrvb-{0}-jbgm4o9afr-jbgm4o9afr.gz
 C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\compressed\cel14fc1ej-{0}-a7dudif3d0-a7dudif3d0.gz
@@ -457,3 +456,5 @@ E:\Aptech type shit\3rd sem eproject\Eproject3\Give-aid\obj\Debug\net10.0\refint
 E:\Aptech type shit\3rd sem eproject\Eproject3\Give-aid\obj\Debug\net10.0\Give-aid.pdb
 E:\Aptech type shit\3rd sem eproject\Eproject3\Give-aid\obj\Debug\net10.0\Give-aid.genruntimeconfig.cache
 E:\Aptech type shit\3rd sem eproject\Eproject3\Give-aid\obj\Debug\net10.0\ref\Give-aid.dll
+C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\Give-aid.sourcelink.json
+C:\Users\ZBook\source\repos\Give-aid\Give-aid\obj\Debug\net10.0\compressed\fsv0dfe1lm-{0}-f7c0lb6ssx-f7c0lb6ssx.gz

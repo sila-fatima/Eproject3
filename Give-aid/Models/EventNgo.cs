@@ -2,7 +2,7 @@
 
 namespace Give_aid.Models
 {
-    public class Event
+    public class EventNgo
     {
         [Key]
         public int Id { get; set; }
@@ -13,12 +13,17 @@ namespace Give_aid.Models
 
         [Required(ErrorMessage = "Please enter the event description.")]
         public string Description { get; set; }
+        [Required(ErrorMessage = "Please enter the event address.")]
+        public string Address{ get; set; }
 
-        [Required(ErrorMessage = "Please select the event date.")]
-        [DataType(DataType.Date)]
+        [Required(ErrorMessage = "Please select the event date and time.")]
+        [DataType(DataType.DateTime)]
         public DateTime Date { get; set; }
 
         [Required(ErrorMessage = "Please upload an event image.")]
         public string Image { get; set; }
+        [Required(ErrorMessage = "Please enter the seats for people.")]
+        public int People { get; set; }
+       
     }
 }

@@ -12,7 +12,9 @@ namespace Give_aid.Models
         public DbSet<Cause> Causes { get; set; }
         public DbSet<AboutUs> WebsiteInfo { get; set; }
         public DbSet<Help> Helps { get; set; }
-        public DbSet<Event> Events { get; set; }
+        public DbSet<EventNgo> Events { get; set; }
+        public DbSet<Gallery> Galleries { get; set; }
+        public DbSet<Volunteer> Volunteers { get; set; }
 
     }
 }

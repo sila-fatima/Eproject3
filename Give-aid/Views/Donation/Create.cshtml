@@ -55,7 +55,7 @@
                             <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
                         </div>
 
-                        <div class="form-group mb-3">
+                        <div class="form-group mb-3 d-none" id="accountGroup">
                             <label asp-for="AccountOrCardNo" class="font-weight-bold" id="accountLabel">Card Number / Account Number</label>
                             <input asp-for="AccountOrCardNo" type="text" class="form-control" id="accountOrCardInput" placeholder="Enter 16-digit card number or account number" />
                             <span asp-validation-for="AccountOrCardNo" class="text-danger small"></span>
@@ -103,6 +103,7 @@
             accountLabel.textContent = 'Account Number / Mobile Wallet';
             accountInput.placeholder = 'Enter your account or mobile number';
         }
+        document.getElementById('accountGroup').classList.toggle('d-none', method === '');
     }
 
     paymentSelect.addEventListener('change', toggleCardFields);
