@@ -1,0 +1,152 @@
+﻿@model Give_aid.Models.Donation
+
+@{
+    ViewData["Title"] = "Make a Donation";
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert('@TempData["Error"]');
+    </script>
+}
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        alert('@TempData["Success"]');
+    </script>
+}
+
+<section class="ftco-section contact-section ftco-degree-bg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="bg-white p-4 p-md-5 shadow-sm rounded">
+                    <h3 class="mb-2">Make a Donation</h3>
+                    <p class="text-muted mb-4">Choose a cause and enter your contribution details below. Every rupee helps change a life.</p>
+
+                    <form asp-action="Create" asp-controller="Donation" method="post" id="donationForm">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Cause_Id" class="font-weight-bold">Select Cause</label>
+                            <select asp-for="Cause_Id" asp-items="ViewBag.Causes" class="form-control">
+                                <option value="">-- Select a Cause --</option>
+                            </select>
+                            <span asp-validation-for="Cause_Id" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Amount" class="font-weight-bold">Donation Amount (Rs.)</label>
+                            <input asp-for="Amount" type="number" min="1" class="form-control" placeholder="Enter amount (e.g., 1000)" />
+                            <span asp-validation-for="Amount" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="PaymentMethod" class="font-weight-bold">Payment Method</label>
+                            <select asp-for="PaymentMethod" class="form-control" id="paymentMethodSelect">
+                                <option value="">-- Select Payment Method --</option>
+                                <option value="Credit Card">Credit Card</option>
+                                <option value="Debit Card">Debit Card</option>
+                                <option value="Bank Transfer">Bank Transfer / IBAN</option>
+                                <option value="EasyPaisa / JazzCash">EasyPaisa / JazzCash</option>
+                            </select>
+                            <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="AccountOrCardNo" class="font-weight-bold" id="accountLabel">Card Number / Account Number</label>
+                            <input asp-for="AccountOrCardNo" type="text" class="form-control" id="accountOrCardInput" placeholder="Enter 16-digit card number or account number" />
+                            <span asp-validation-for="AccountOrCardNo" class="text-danger small"></span>
+                            <span id="cardCustomError" class="text-danger small d-block"></span>
+                        </div>
+
+                        <div class="row" id="cardExtraFields" style="display: none;">
+                            <div class="col-md-6 form-group mb-3">
+                                <label class="font-weight-bold">Expiry Date (MM/YY)</label>
+                                <input type="text" id="cardExpiry" class="form-control" placeholder="MM/YY" maxlength="5" />
+                                <span id="expiryError" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 form-group mb-3">
+                                <label class="font-weight-bold">CVV</label>
+                                <input type="password" id="cardCvv" class="form-control" placeholder="3 or 4 digits" maxlength="4" />
+                                <span id="cvvError" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4 mb-0">
+                            <input type="submit" value="Donate Now" class="btn btn-primary py-3 px-5" />
+                            <a asp-controller="Cause" asp-action="Index" class="btn btn-light py-3 px-4 ml-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const paymentSelect = document.getElementById('paymentMethodSelect');
+    const cardExtraFields = document.getElementById('cardExtraFields');
+    const accountLabel = document.getElementById('accountLabel');
+    const accountInput = document.getElementById('accountOrCardInput');
+
+    function toggleCardFields() {
+        const method = paymentSelect.value;
+        if (method === 'Credit Card' || method === 'Debit Card') {
+            cardExtraFields.style.display = 'flex';
+            accountLabel.textContent = 'Card Number (16 digits)';
+            accountInput.placeholder = '1234 5678 9012 3456';
+        } else {
+            cardExtraFields.style.display = 'none';
+            accountLabel.textContent = 'Account Number / Mobile Wallet';
+            accountInput.placeholder = 'Enter your account or mobile number';
+        }
+    }
+
+    paymentSelect.addEventListener('change', toggleCardFields);
+    toggleCardFields();
+
+    document.getElementById('donationForm').addEventListener('submit', function (e) {
+        const method = paymentSelect.value;
+        const rawNumber = accountInput.value.replace(/\s+/g, '');
+        const cardError = document.getElementById('cardCustomError');
+        const expiryError = document.getElementById('expiryError');
+        const cvvError = document.getElementById('cvvError');
+
+        cardError.textContent = '';
+        expiryError.textContent = '';
+        cvvError.textContent = '';
+
+        let isValid = true;
+
+        if (method === 'Credit Card' || method === 'Debit Card') {
+            if (!/^\d{16}$/.test(rawNumber)) {
+                cardError.textContent = 'Please enter a valid 16-digit card number.';
+                isValid = false;
+            }
+
+            const expiry = document.getElementById('cardExpiry').value.trim();
+            if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+                expiryError.textContent = 'Enter a valid expiry date (MM/YY).';
+                isValid = false;
+            }
+
+            const cvv = document.getElementById('cardCvv').value.trim();
+            if (!/^\d{3,4}$/.test(cvv)) {
+                cvvError.textContent = 'Enter a valid 3 or 4 digit CVV.';
+                isValid = false;
+            }
+        } else if (method !== '') {
+            if (!/^[a-zA-Z0-9]{8,24}$/.test(rawNumber)) {
+                cardError.textContent = 'Please enter a valid account or wallet number (8–24 characters).';
+                isValid = false;
+            }
+        }
+
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+</script>

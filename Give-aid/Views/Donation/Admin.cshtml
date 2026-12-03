@@ -1,0 +1,105 @@
+﻿@model List<Give_aid.Models.Donation>
+
+@{
+    ViewData["Title"] = "Donations - Admin";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+    var totalAmount = Model.Sum(d => d.Amount);
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert('@TempData["Error"]');
+    </script>
+}
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        alert('@TempData["Success"]');
+    </script>
+}
+
+<div class="main-wrap">
+    <header class="topbar d-flex flex-wrap align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
+        <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <h1 class="h4 mb-0 me-auto">
+            @(ViewBag.CauseName != null ? $"Donations — {ViewBag.CauseName}" : "All Donations")
+        </h1>
+
+        <form asp-controller="Donation" asp-action="Admin" method="get" class="d-flex align-items-center gap-2">
+            <select name="causeId" asp-items="ViewBag.Causes" class="form-select form-select-sm" style="min-width: 210px;" onchange="this.form.submit()">
+                <option value="">All Causes</option>
+            </select>
+            @if (ViewBag.SelectedCauseId != null)
+            {
+                <a asp-controller="Donation" asp-action="Admin" class="btn btn-sm btn-outline-secondary">Reset</a>
+            }
+        </form>
+    </header>
+
+    <main class="p-3 p-lg-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-secondary small">
+                Showing <b>@Model.Count</b> donation(s)
+            </span>
+            <span class="fw-medium">
+                Total: <b>Rs. @totalAmount.ToString("N0")</b>
+            </span>
+        </div>
+
+        <div class="panel table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Donor Name</th>
+                        <th>Email</th>
+                        <th>Cause</th>
+                        <th>Amount</th>
+                        <th>Payment Method</th>
+                        <th>Account / Card</th>
+                        <th>Date</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-secondary py-4">
+                                No donations found for this selection.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-medium">@(item.User?.Name ?? "Unknown")</td>
+                                <td>@(item.User?.Email ?? "-")</td>
+                                <td>@(item.Cause?.Cause_Name ?? "-")</td>
+                                <td class="fw-medium">Rs. @item.Amount.ToString("N0")</td>
+                                <td>@item.PaymentMethod</td>
+                                <td>@item.AccountOrCardNo</td>
+                                <td>@item.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                                <td class="text-end pe-4">
+                                    <form asp-controller="Donation" asp-action="Delete" method="post" onsubmit="return confirm('Delete this donation record?');">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <input type="hidden" name="causeId" value="@ViewBag.SelectedCauseId" />
+                                        <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>

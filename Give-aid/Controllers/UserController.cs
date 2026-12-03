@@ -41,7 +41,7 @@ public class UserController : Controller
         }
          ViewBag.Error = "Invalid Email or Password";
         return View(model);
-}
+    }
 
 
 

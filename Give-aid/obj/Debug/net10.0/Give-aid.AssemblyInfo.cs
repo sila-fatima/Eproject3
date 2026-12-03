@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Give-aid")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7a0a717afd33ea61d9c350814517476c782cf2fd")]
 [assembly: System.Reflection.AssemblyProductAttribute("Give-aid")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Give-aid")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
