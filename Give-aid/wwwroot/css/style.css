@@ -9160,3 +9160,23 @@ textarea.form-control {
   100% {
     stroke-dasharray: 89, 200;
     stroke-dashoffset: -136px; } }
+/* Ensures dropdown options remain readable in Welfare's transparent form style */
+.volunter-form .custom-welfare-select {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    border: 2px solid rgba(255, 255, 255, 0.7) !important;
+    height: 58px !important;
+}
+
+    .volunter-form .custom-welfare-select option {
+        background-color: #f86f2d; /* Welfare theme primary orange */
+        color: #ffffff;
+    }
+
+.volunter-form .text-warning {
+    color: #ffe082 !important;
+    font-weight: 500;
+    display: block;
+    margin-top: 4px;
+}
+

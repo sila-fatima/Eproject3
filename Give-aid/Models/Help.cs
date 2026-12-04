@@ -21,5 +21,6 @@ namespace Give_aid.Models
 
         [Required(ErrorMessage = "Please enter your message.")]
         public string Message { get; set; }
+        public bool IsAnswered { get; set; } = false;
     }
 }

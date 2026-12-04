@@ -12,16 +12,16 @@
 <body>
 <aside id="sidebar" class="offcanvas-lg offcanvas-start d-flex flex-column p-3" tabindex="-1">
   <div class="d-flex justify-content-between align-items-center mb-4 px-2">
-    <a href="dashboard.html" class="brand"><i class="bi bi-life-preserver"></i> Give-Aid</a>
+            <a asp-controller="AdminHome" asp-action="Index" class="brand"><i class="bi bi-life-preserver"></i> Give-Aid</a>
     <button class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button>
   </div>
         <nav class="nav flex-column gap-1">
-            <a class="nav-link active" href="dashboard.html"><i class="bi bi-grid"></i> Overview</a>
+            <a class="nav-link active" asp-controller="AdminHome" asp-action="Index"><i class="bi bi-grid"></i> Overview</a>
             <a class="nav-link" href="partners.html"><i class="bi bi-people"></i> Partners</a>
             <a class="nav-link" href="help-center.html"><i class="bi bi-life-preserver"></i> NGO</a>
-            <a class="nav-link" href="causes.html"><i class="bi bi-heart"></i> Donation causes</a>
-            <a class="nav-link" href="people.html"><i class="bi bi-envelope-heart"></i> Interested people</a>
-            <a class="nav-link" href="events.html"><i class="bi bi-calendar-event"></i> Events</a>
+            <a class="nav-link" asp-controller="Cause" asp-action="Admin"><i class="bi bi-heart"></i> Donation causes</a>
+            <a class="nav-link" asp-controller="Volunteer" asp-action="Index"><i class="bi bi-envelope-heart"></i> Interested people</a>
+            <a class="nav-link" asp-controller="EventNgoes" asp-action="Admin"><i class="bi bi-calendar-event"></i> Events</a>
             <a class="nav-link" asp-controller="User" asp-action="Userlist"><i class="bi bi-person"></i> Users</a>
             <a class="nav-link" asp-controller="Help" asp-action="Index"><i class="bi bi-question-circle"></i> Help center</a>
         </nav>

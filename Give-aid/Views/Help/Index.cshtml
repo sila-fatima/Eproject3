@@ -43,23 +43,40 @@
                             <td>@items.Email</td>
                             <td>@items.Contact</td>
                             <td>@items.Message</td>
-                            @if (Context.Session.GetString("UserRole") == "Admin")
-                            {
-                                <td class="text-end pe-3">
-                                    <div class="d-flex justify-content-end align-items-center gap-2">
-                                        <a href="mailto:@items.Email" class="btn btn-sm btn-success" aria-label="Send email" title="Send email">
-                                            Answer
-                                        </a>
+                           @if (Context.Session.GetString("UserRole") == "Admin")
+{
+    <td class="text-end pe-3">
+        <div class="d-flex justify-content-end align-items-center gap-2">
 
-                                        <form asp-controller="Help" asp-action="Delete" method="post" class="m-0">
-                                            <input type="hidden" name="id" value="@items.Id" />
-                                            <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Delete">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>                
-                            }
+            @if (items.IsAnswered)
+            {
+                 <form asp-controller="Help" asp-action="Undo" method="post" class="m-0">
+                <input type="hidden" name="id" value="@items.Id" />
+                <button type="submit" class="btn btn-sm btn-secondary text-white">
+                   Answered/Answer Again
+                </button>
+            </form>
+            }
+             else
+             {
+                 <a href="mailto:@items.Email"
+                    onclick="fetch('/Help/MarkAnswered?id=@items.Id', { method: 'POST' }).then(() => setTimeout(() => location.reload(), 5000));"
+                    class="btn btn-sm btn-success"
+                    title="Send email">
+                     Answer
+                 </a>
+             }
+
+
+            <form asp-controller="Help" asp-action="Delete" method="post" class="m-0">
+                <input type="hidden" name="id" value="@items.Id" />
+                <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Delete">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </form>
+        </div>
+    </td>
+}
 
                         </tr>            
                     }

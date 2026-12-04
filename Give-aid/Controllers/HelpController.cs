@@ -51,7 +51,35 @@ namespace Give_aid.Controllers
             TempData["Success"] = "Query deleted successfully.";
             return RedirectToAction("Index","Help");
         }
+        [HttpPost]
+        public async Task<IActionResult> MarkAnswered(int id)
+        {
+            var help = await _context.Helps.FirstOrDefaultAsync(u => u.Id == id);
+            if (help == null)
+            {
+                return NotFound();
+            }
+
+            help.IsAnswered = true;
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Index", "Help");
+        }
+        [HttpPost]
+        public async Task<IActionResult> Undo(int id)
+        {
+            var help = await _context.Helps.FirstOrDefaultAsync(u => u.Id == id);
+            if (help == null)
+            {
+                return NotFound();
+            }
+
+            help.IsAnswered = false;
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Index", "Help");
+        }
+
 
     }
+
 }
 

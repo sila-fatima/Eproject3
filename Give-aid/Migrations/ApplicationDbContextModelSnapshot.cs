@@ -101,13 +101,17 @@ namespace Give_aid.Migrations
                     b.ToTable("Donations");
                 });
 
-            modelBuilder.Entity("Give_aid.Models.Event", b =>
+            modelBuilder.Entity("Give_aid.Models.EventNgo", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
@@ -120,6 +124,9 @@ namespace Give_aid.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("People")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -128,6 +135,28 @@ namespace Give_aid.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("Give_aid.Models.Gallery", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("Galleries");
                 });
 
             modelBuilder.Entity("Give_aid.Models.Help", b =>
@@ -145,6 +174,9 @@ namespace Give_aid.Migrations
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsAnswered")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Message")
                         .IsRequired()
@@ -257,6 +289,41 @@ namespace Give_aid.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Give_aid.Models.Volunteer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Contact")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Event_Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Event_Id");
+
+                    b.ToTable("Volunteers");
+                });
+
             modelBuilder.Entity("Give_aid.Models.Donation", b =>
                 {
                     b.HasOne("Give_aid.Models.Cause", "Cause")
@@ -274,6 +341,28 @@ namespace Give_aid.Migrations
                     b.Navigation("Cause");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Give_aid.Models.Gallery", b =>
+                {
+                    b.HasOne("Give_aid.Models.EventNgo", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+                });
+
+            modelBuilder.Entity("Give_aid.Models.Volunteer", b =>
+                {
+                    b.HasOne("Give_aid.Models.EventNgo", "Event")
+                        .WithMany()
+                        .HasForeignKey("Event_Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("Give_aid.Models.Cause", b =>

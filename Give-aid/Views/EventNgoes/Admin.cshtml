@@ -1,0 +1,94 @@
+﻿@model List<Give_aid.Models.EventNgo>
+
+@{
+    ViewData["Title"] = "Events - Admin";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert('@TempData["Error"]');
+    </script>
+}
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        alert('@TempData["Success"]');
+    </script>
+}
+
+<div class="main-wrap">
+    <header class="topbar d-flex align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
+        <h1 class="h4 mb-0 me-auto">Events</h1>
+        @if (Context.Session.GetString("UserRole") == "Admin")
+        {
+            <a asp-controller="EventNgoes" asp-action="Create" class="btn btn-sun">
+                <i class="bi bi-plus-lg me-1"></i>Add event
+            </a>
+        }
+    </header>
+
+    <main class="p-3 p-lg-4">
+        <div class="row g-3">
+            @foreach (var items in Model)
+            {
+                <div class="col-lg-6">
+                    <div class="panel p-3">
+
+                        <img src="@items.Image"
+                             class="img-fluid rounded mb-3"
+                             style="width:100%; height:230px; object-fit:cover;"
+                             alt="@items.Title">
+
+                        <h2 class="h5 mb-2">@items.Title</h2>
+
+                        <div class="small text-secondary mb-2">
+                            <i class="bi bi-calendar-event"></i> @items.Date &nbsp;
+                            <i class="bi bi-person"></i> @items.People expected
+                        </div>
+
+                        <div class="small text-secondary mb-3">
+                            <i class="bi bi-geo-alt"></i> @items.Address
+                        </div>
+
+                        <p class="text-secondary small mb-3">
+                            @items.Description
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                            <a asp-controller="Volunteer"
+                               asp-action="Index"
+                               asp-route-eventId="@items.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-people-fill me-1"></i> Volunteers
+                            </a>
+
+                            @if (Context.Session.GetString("UserRole") == "Admin")
+                            {
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a asp-controller="EventNgoes"
+                                       asp-action="Edit"
+                                       asp-route-id="@items.Id"
+                                       class="btn btn-sm btn-light text-primary"
+                                       aria-label="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <form asp-controller="EventNgoes" asp-action="Delete" method="post">
+                                        <input type="hidden" name="id" value="@items.Id" />
+                                        <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    </main>
+</div>
