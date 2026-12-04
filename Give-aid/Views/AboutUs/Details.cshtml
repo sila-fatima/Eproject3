@@ -1,0 +1,38 @@
+@model Give_aid.Models.AboutUs
+
+@{
+    ViewData["Title"] = "Information Details";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="container py-5">
+    <div class="card shadow border-0 mx-auto" style="max-width:700px">
+
+        <div class="card-header bg-info text-white p-3">
+            <h4 class="mb-0">Information Details</h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <h6 class="text-muted">Category</h6>
+            <h4>@Model.Category</h4>
+
+            <hr />
+
+            <h6 class="text-muted">Detail</h6>
+            <p>@Model.Detail</p>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Edit
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+    </div>
+</div>
