@@ -40,7 +40,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("WebsiteInfo", (string)null);
+                    b.ToTable("WebsiteInfo");
                 });
 
             modelBuilder.Entity("Give_aid.Models.Cause", b =>
@@ -61,7 +61,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Causes", (string)null);
+                    b.ToTable("Causes");
                 });
 
             modelBuilder.Entity("Give_aid.Models.Donation", b =>
@@ -98,7 +98,7 @@ namespace Give_aid.Migrations
 
                     b.HasIndex("User_Id");
 
-                    b.ToTable("Donations", (string)null);
+                    b.ToTable("Donations");
                 });
 
             modelBuilder.Entity("Give_aid.Models.EventNgo", b =>
@@ -134,7 +134,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Events", (string)null);
+                    b.ToTable("Events");
                 });
 
             modelBuilder.Entity("Give_aid.Models.Gallery", b =>
@@ -156,7 +156,7 @@ namespace Give_aid.Migrations
 
                     b.HasIndex("EventId");
 
-                    b.ToTable("Galleries", (string)null);
+                    b.ToTable("Galleries");
                 });
 
             modelBuilder.Entity("Give_aid.Models.Help", b =>
@@ -189,7 +189,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Helps", (string)null);
+                    b.ToTable("Helps");
                 });
 
             modelBuilder.Entity("Give_aid.Models.NGO", b =>
@@ -215,7 +215,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("NGOs", (string)null);
+                    b.ToTable("NGOs");
                 });
 
             modelBuilder.Entity("Give_aid.Models.Partner", b =>
@@ -246,13 +246,21 @@ namespace Give_aid.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
+                    b.Property<string>("Nic")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Picture")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Partners", (string)null);
+                    b.ToTable("Partners");
                 });
 
             modelBuilder.Entity("Give_aid.Models.User", b =>
@@ -265,11 +273,11 @@ namespace Give_aid.Migrations
 
                     b.Property<string>("Contact")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -286,7 +294,13 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users", (string)null);
+                    b.HasIndex("Contact")
+                        .IsUnique();
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("Give_aid.Models.Volunteer", b =>
@@ -321,7 +335,7 @@ namespace Give_aid.Migrations
 
                     b.HasIndex("Event_Id");
 
-                    b.ToTable("Volunteers", (string)null);
+                    b.ToTable("Volunteers");
                 });
 
             modelBuilder.Entity("Give_aid.Models.Donation", b =>
