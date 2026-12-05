@@ -40,7 +40,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("WebsiteInfo");
+                    b.ToTable("WebsiteInfo", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.Cause", b =>
@@ -61,7 +61,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Causes");
+                    b.ToTable("Causes", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.Donation", b =>
@@ -98,7 +98,7 @@ namespace Give_aid.Migrations
 
                     b.HasIndex("User_Id");
 
-                    b.ToTable("Donations");
+                    b.ToTable("Donations", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.EventNgo", b =>
@@ -134,7 +134,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Events");
+                    b.ToTable("Events", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.Gallery", b =>
@@ -156,7 +156,7 @@ namespace Give_aid.Migrations
 
                     b.HasIndex("EventId");
 
-                    b.ToTable("Galleries");
+                    b.ToTable("Galleries", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.Help", b =>
@@ -189,7 +189,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Helps");
+                    b.ToTable("Helps", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.NGO", b =>
@@ -215,7 +215,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("NGOs");
+                    b.ToTable("NGOs", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.Partner", b =>
@@ -252,7 +252,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Partners");
+                    b.ToTable("Partners", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.User", b =>
@@ -286,7 +286,7 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.Volunteer", b =>
@@ -321,7 +321,7 @@ namespace Give_aid.Migrations
 
                     b.HasIndex("Event_Id");
 
-                    b.ToTable("Volunteers");
+                    b.ToTable("Volunteers", (string)null);
                 });
 
             modelBuilder.Entity("Give_aid.Models.Donation", b =>
