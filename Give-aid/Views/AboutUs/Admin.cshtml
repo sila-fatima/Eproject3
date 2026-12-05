@@ -1,0 +1,68 @@
+﻿@model List<Give_aid.Models.AboutUs>
+
+@{
+    ViewData["Title"] = "About Us - Admin";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert('@TempData["Error"]');
+    </script>
+}
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        alert('@TempData["Success"]');
+    </script>
+}
+
+<div class="main-wrap">
+    <header class="topbar d-flex align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
+        <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+        <h1 class="h4 mb-0 me-auto">About Us Sections</h1>
+        <a asp-controller="AboutUs" asp-action="Create" class="btn btn-sun">
+            <i class="bi bi-plus-lg me-1"></i>Add Section
+        </a>
+    </header>
+
+    <main class="p-3 p-lg-4">
+        @if (!Model.Any())
+        {
+            <div class="panel p-4 text-center text-secondary">
+                No About Us sections added yet. Click <b>Add Section</b> to create one (e.g., What We Do, Our Mission, Our Team).
+            </div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6">
+                        <div class="panel p-4 h-100 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <h2 class="h5 mb-0">@item.Category</h2>
+                                <div class="d-flex gap-1">
+                                    <a asp-controller="AboutUs" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-light text-primary" aria-label="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-controller="AboutUs" asp-action="Delete" method="post" onsubmit="return confirm('Delete this section?');">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            <p class="text-secondary mb-0" style="white-space: pre-line;">@item.Detail</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </main>
+</div>

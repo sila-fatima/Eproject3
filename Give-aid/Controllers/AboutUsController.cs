@@ -1,156 +1,109 @@
-
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Give_aid.Models;
+using Microsoft.AspNetCore.Mvc;
 
-public class AboutUsController : Controller
+namespace Give_aid.Controllers
 {
-    private readonly ApplicationDbContext _context;
-
-    public AboutUsController(ApplicationDbContext context)
+    public class AboutUsController : Controller
     {
-        _context = context;
-    }
+        private readonly ApplicationDbContext _context;
 
-    // GET: ABOUTUSS
-    public async Task<IActionResult> Index()    
-    {
-        return View(await _context.WebsiteInfo.ToListAsync());
-    }
-
-    public async Task<IActionResult> Website()
-    {
-        var aboutData = await _context.WebsiteInfo.ToListAsync();
-
-        return View(aboutData);
-    }
-
-    // GET: ABOUTUSS/Details/5
-    public async Task<IActionResult> Details(int? id)
-    {
-        if (id == null)
+        public AboutUsController(ApplicationDbContext context)
         {
-            return NotFound();
+            _context = context;
         }
 
-        var aboutus = await _context.WebsiteInfo
-            .FirstOrDefaultAsync(m => m.Id == id);
-        if (aboutus == null)
+        // USER SIDE: GET /AboutUs/Index
+        [HttpGet]
+        public IActionResult Index()
         {
-            return NotFound();
+            var sections = _context.WebsiteInfo.ToList();
+            return View(sections);
         }
 
-        return View(aboutus);
-    }
-
-    // GET: ABOUTUSS/Create
-    public IActionResult Create()
-    {
-        return View();
-    }
-
-    // POST: ABOUTUSS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Category,Detail")] AboutUs aboutus)
-    {
-        if (ModelState.IsValid)
+        // ADMIN SIDE: GET /AboutUs/Admin
+        [HttpGet]
+        public IActionResult Admin()
         {
-            _context.Add(aboutus);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-        return View(aboutus);
-    }
-
-    // GET: ABOUTUSS/Edit/5
-    public async Task<IActionResult> Edit(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
+            var sections = _context.WebsiteInfo.ToList();
+            return View(sections);
         }
 
-        var aboutus = await _context.WebsiteInfo.FindAsync(id);
-        if (aboutus == null)
+        // ADMIN SIDE: GET /AboutUs/Create
+        [HttpGet]
+        public IActionResult Create()
         {
-            return NotFound();
-        }
-        return View(aboutus);
-    }
-
-    // POST: ABOUTUSS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Category,Detail")] AboutUs aboutus)
-    {
-        if (id != aboutus.Id)
-        {
-            return NotFound();
+            return View();
         }
 
-        if (ModelState.IsValid)
+        // ADMIN SIDE: POST /AboutUs/Create
+        [HttpPost]
+        public IActionResult Create(AboutUs aboutUs)
         {
-            try
+            if (!ModelState.IsValid)
             {
-                _context.Update(aboutus);
-                await _context.SaveChangesAsync();
+                return View(aboutUs);
             }
-            catch (DbUpdateConcurrencyException)
+
+            _context.WebsiteInfo.Add(aboutUs);
+            _context.SaveChanges();
+
+            TempData["Success"] = "Section added successfully!";
+            return RedirectToAction("Admin");
+        }
+
+        // ADMIN SIDE: GET /AboutUs/Edit/5
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var section = _context.WebsiteInfo.Find(id);
+            if (section == null)
             {
-                if (!AboutUsExists(aboutus.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+                TempData["Error"] = "Section not found.";
+                return RedirectToAction("Admin");
             }
-            return RedirectToAction(nameof(Index));
+            return View(section);
         }
-        return View(aboutus);
-    }
 
-    // GET: ABOUTUSS/Delete/5
-    public async Task<IActionResult> Delete(int? id)
-    {
-        if (id == null)
+        // ADMIN SIDE: POST /AboutUs/Edit
+        [HttpPost]
+        public IActionResult Edit(AboutUs aboutUs)
         {
-            return NotFound();
+            if (!ModelState.IsValid)
+            {
+                return View(aboutUs);
+            }
+
+            var existing = _context.WebsiteInfo.Find(aboutUs.Id);
+            if (existing == null)
+            {
+                TempData["Error"] = "Section not found.";
+                return RedirectToAction("Admin");
+            }
+
+            existing.Category = aboutUs.Category;
+            existing.Detail = aboutUs.Detail;
+            _context.SaveChanges();
+
+            TempData["Success"] = "Section updated successfully!";
+            return RedirectToAction("Admin");
         }
 
-        var aboutus = await _context.WebsiteInfo
-            .FirstOrDefaultAsync(m => m.Id == id);
-        if (aboutus == null)
+        // ADMIN SIDE: POST /AboutUs/Delete
+        [HttpPost]
+        public IActionResult Delete(int id)
         {
-            return NotFound();
+            var section = _context.WebsiteInfo.Find(id);
+            if (section == null)
+            {
+                TempData["Error"] = "Section not found.";
+                return RedirectToAction("Admin");
+            }
+
+            _context.WebsiteInfo.Remove(section);
+            _context.SaveChanges();
+
+            TempData["Success"] = "Section deleted successfully!";
+            return RedirectToAction("Admin");
         }
-
-        return View(aboutus);
-    }
-
-    // POST: ABOUTUSS/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
-    {
-        var aboutus = await _context.WebsiteInfo.FindAsync(id);
-        if (aboutus != null)
-        {
-            _context.WebsiteInfo.Remove(aboutus);
-        }
-
-        await _context.SaveChangesAsync();
-        return RedirectToAction(nameof(Index));
-    }
-
-    private bool AboutUsExists(int? id)
-    {
-        return _context.WebsiteInfo.Any(e => e.Id == id);
     }
 }

@@ -1,70 +1,43 @@
-@model Give_aid.Models.AboutUs
+﻿@model Give_aid.Models.AboutUs
 
 @{
-    ViewData["Title"] = "Add Information";
-    Layout = "~/Views/Shared/_Layout2.cshtml";
+    ViewData["Title"] = "Add About Us Section";
+    Layout = "~/Views/Shared/_layout2.cshtml";
 }
 
-<div class="container py-5">
-    <div class="card shadow border-0 mx-auto" style="max-width:700px">
+<div class="main-wrap">
+    <header class="topbar d-flex align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
+        <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+        <h1 class="h4 mb-0 me-auto">Add About Us Section</h1>
+        <a asp-controller="AboutUs" asp-action="Admin" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back to About Us
+        </a>
+    </header>
 
-        <div class="card-header bg-primary text-white p-3">
-            <h4 class="mb-0">Add About Us Information</h4>
-        </div>
-
-        <div class="card-body p-4">
-
-            <form asp-action="Create">
-
-                <div asp-validation-summary="ModelOnly"
-                     class="text-danger mb-3"></div>
-
+    <main class="p-3 p-lg-4">
+        <div class="panel p-4" style="max-width: 700px;">
+            <form asp-controller="AboutUs" asp-action="Create" method="post">
                 <div class="mb-3">
-                    <label asp-for="Category"
-                           class="form-label fw-bold">
-                        Category
-                    </label>
-
-                    <input asp-for="Category"
-                           class="form-control"
-                           placeholder="Enter category or heading" />
-
-                    <span asp-validation-for="Category"
-                          class="text-danger"></span>
+                    <label asp-for="Category" class="form-label fw-medium">Heading / Category</label>
+                    <input asp-for="Category" class="form-control" placeholder="e.g., What We Do, Our Mission, Our Team" />
+                    <span asp-validation-for="Category" class="text-danger small"></span>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="Detail"
-                           class="form-label fw-bold">
-                        Detail
-                    </label>
-
-                    <textarea asp-for="Detail"
-                              class="form-control"
-                              rows="5"
-                              placeholder="Enter information"></textarea>
-
-                    <span asp-validation-for="Detail"
-                          class="text-danger"></span>
+                <div class="mb-4">
+                    <label asp-for="Detail" class="form-label fw-medium">Description / Detail</label>
+                    <textarea asp-for="Detail" rows="6" class="form-control" placeholder="Enter details for this section..."></textarea>
+                    <span asp-validation-for="Detail" class="text-danger small"></span>
                 </div>
 
-                <button type="submit" class="btn btn-primary">
-                    Save Information
-                </button>
-
-                <a asp-action="Index"
-                   class="btn btn-secondary">
-                    Back
-                </a>
-
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i> Save Section
+                    </button>
+                    <a asp-controller="AboutUs" asp-action="Admin" class="btn btn-light">Cancel</a>
+                </div>
             </form>
-
         </div>
-    </div>
+    </main>
 </div>
-
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-}

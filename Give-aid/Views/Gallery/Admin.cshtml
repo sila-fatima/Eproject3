@@ -1,0 +1,73 @@
+﻿@model List<Give_aid.Models.Gallery>
+
+@{
+    ViewData["Title"] = "Gallery - Admin";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert('@TempData["Error"]');
+    </script>
+}
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        alert('@TempData["Success"]');
+    </script>
+}
+
+<div class="main-wrap">
+    <header class="topbar d-flex align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
+        <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+        <h1 class="h4 mb-0 me-auto">Event Gallery</h1>
+        <a asp-controller="Gallery" asp-action="Create" class="btn btn-sun">
+            <i class="bi bi-plus-lg me-1"></i>Add Photo
+        </a>
+    </header>
+
+    <main class="p-3 p-lg-4">
+        @if (!Model.Any())
+        {
+            <div class="panel p-4 text-center text-secondary">
+                No gallery images uploaded yet. Click <b>Add Photo</b> to upload one.
+            </div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-xl-4">
+                        <div class="panel p-4 h-100 d-flex flex-column">
+                            <img src="@item.Image" alt="@(item.Event?.Title ?? "Gallery Photo")" class="rounded mb-3" style="width:100%; aspect-ratio: 1 / 1; object-fit:cover;" />
+
+                            <div class="d-flex justify-content-between align-items-start gap-2 mt-auto">
+                                <div>
+                                    <span class="text-secondary small d-block">Event</span>
+                                    <h2 class="h6 mb-0">@(item.Event?.Title ?? "Unassigned Event")</h2>
+                                </div>
+
+                                <div class="d-flex gap-1">
+                                    <a asp-controller="Gallery" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-light text-primary" aria-label="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-controller="Gallery" asp-action="Delete" method="post" onsubmit="return confirm('Delete this photo?');">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </main>
+</div>
