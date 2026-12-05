@@ -57,19 +57,14 @@ namespace Give_aid.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Accept(int id)
         {
             var volunteer = await _context.Volunteers.FindAsync(id);
-            if (volunteer != null)
-            {
-                volunteer.Status = "Accepted";
-                await _context.SaveChangesAsync();
-                return RedirectToAction("Index", "Volunteer");
-            }
+            if (volunteer == null) return NotFound();
 
-            TempData["Error"] = "Something went wrong.";
-            return RedirectToAction("Index", "Volunteer");
+            volunteer.Status = "Accepted";
+            await _context.SaveChangesAsync();
+            return Ok();
         }
 
         [HttpPost]

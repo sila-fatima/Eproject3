@@ -32,6 +32,11 @@ namespace Give_aid.Controllers
             ViewBag.Error = "Invalid Email Or Password";
             return View(model);
         }
+        public ActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Admin", "Login2");
+        }
 
     }
 }

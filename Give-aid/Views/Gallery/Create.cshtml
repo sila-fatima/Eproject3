@@ -28,8 +28,9 @@
                 </div>
 
                 <div class="mb-4">
-                    <label class="form-label fw-medium">Gallery Photo</label>
-                    <input type="file" name="ImageFile" accept="image/*" class="form-control" />
+                    <label class="form-label fw-medium">Gallery Photos</label>
+                    <input type="file" name="ImageFiles" accept="image/*" multiple class="form-control" />
+                    <div class="form-text">Hold Ctrl (or Shift) to select several photos.</div>
                     <span class="text-danger small">@Html.ValidationMessage("Image")</span>
                 </div>
 

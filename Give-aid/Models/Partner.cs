@@ -19,9 +19,12 @@ namespace Give_aid.Models
         [MinLength(11, ErrorMessage = "Contact number must be at least 11 digits.")]
         public string Contact { get; set; }
 
-        [Required(ErrorMessage = "Please upload your document.")]
-        public string Document { get; set; } 
-
+        [Required(ErrorMessage = "Please upload your Picture.")]
+        public string Picture { get; set; }
+        [Required(ErrorMessage = "Please upload your Nic.")]
+        public string Nic { get; set; }
+        [Required(ErrorMessage = "Please upload your Income-Certificate")]
+        public string Document { get; set; }
         [Required]
         public string Status { get; set; } = "Pending";
 

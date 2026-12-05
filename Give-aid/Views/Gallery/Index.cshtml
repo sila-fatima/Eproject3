@@ -19,10 +19,10 @@
             @if (eventGroups.Any())
             {
                 <div class="text-center mb-4">
-                    <button type="button" class="btn btn-primary btn-sm mx-1 mb-2 filter-btn active" data-event="all">All Events</button>
+                    <button type="button" class="btn btn-light border border-dark btn-sm mx-1 mb-2 filter-btn active" data-event="all">All Events</button>
                     @foreach (var ev in eventGroups)
                     {
-                        <button type="button" class="btn btn-outline-primary btn-sm mx-1 mb-2 filter-btn" data-event="event-@ev.Id">@ev.Title</button>
+                        <button type="button" class="btn btn-light border border-dark btn-sm mx-1 mb-2 filter-btn" data-event="event-@ev.Id">@ev.Title</button>
                     }
                 </div>
             }
