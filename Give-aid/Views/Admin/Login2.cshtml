@@ -1,0 +1,76 @@
+﻿@model Give_aid.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Log_in";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - Give_aid</title>
+    <link href="~/layout2asset/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="~/layout2asset/vendor/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="~/layout2asset/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <section class="row g-0 min-vh-100">
+        <div class="col-lg-6 login-art d-flex flex-column justify-content-between p-4 p-lg-5">
+            <div class="brand"><i class="bi bi-life-preserver"></i> Give-Aid</div>
+            <h1 class="lead-text my-5">Every gift, partner and volunteer in one place.</h1>
+            <small class="text-white-50">Admin area for Partners and coordinators.</small>
+        </div>
+        <div class="col-lg-6 d-flex align-items-center justify-content-center p-4">
+            <form asp-controller="Admin" asp-action="Login2" method="post" id="loginForm" class="w-100" style="max-width:380px" novalidate>
+
+                <h2 class="mb-1">Sign in</h2>
+                <p class="text-secondary mb-4">Use your account to manage.</p>
+
+                @* Displays general login errors (e.g., "Invalid email or password") *@
+                <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" type="email" class="form-control form-control-lg" placeholder="you@harborofhope.org" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <div class="input-group input-group-lg">
+                        <input asp-for="Password" type="password" id="password" class="form-control" />
+                        <button class="btn btn-outline-secondary" type="button" id="togglePw" aria-label="Show password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+
+                <button class="btn btn-primary btn-lg w-100" type="submit">Sign in</button>
+            </form>
+        </div>
+    </section>
+    @if (ViewBag.Error != null)
+    {
+        <script>
+                alert('@ViewBag.Error');
+        </script>
+    }
+    <script>
+            document.getElementById('togglePw').addEventListener('click', function () {
+                var pw = document.getElementById('password');
+                var icon = this.querySelector('i');
+                var show = pw.type === 'password';
+                pw.type = show ? 'text' : 'password';
+                icon.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+            });
+    </script>
+    <script src="~/layout2asset/vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+

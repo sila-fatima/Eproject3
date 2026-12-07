@@ -1,0 +1,153 @@
+﻿@model IEnumerable<Give_aid.Models.Volunteer>
+
+@{
+    ViewData["Title"] = "Volunteers";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+    var acceptedList = Model.Where(v => v.Status == "Accepted").ToList();
+    var pendingList = Model.Where(v => v.Status == "Pending").ToList();
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert('@TempData["Error"]');
+    </script>
+}
+
+<div class="main-wrap">
+    <header class="topbar d-flex align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
+        <h1 class="h4 mb-0 me-auto">Interested people</h1>
+    </header>
+
+    <main class="p-3 p-lg-4">
+
+        <!-- Accepted Applications -->
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h5 mb-0 text-success">
+                <i class="bi bi-check-circle-fill me-1"></i> Accepted Applications
+            </h2>
+            <span class="badge bg-success-subtle text-success rounded-pill px-3">
+                @acceptedList.Count Total
+            </span>
+        </div>
+
+        <div class="panel table-responsive mb-5">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Event</th>
+                        <th>Status</th>
+                        @if (Context.Session.GetString("UserRole") == "Admin")
+                        {
+                            <th class="text-end pe-4">Action</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!acceptedList.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                No accepted applications yet.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in acceptedList)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-medium">@item.Name</td>
+                                <td><a href="mailto:@item.Email">@item.Email</a></td>
+                                <td>@item.Contact</td>
+                                <td>@item.Event?.Title</td>
+                                <td><span class="badge bg-success">@item.Status</span></td>
+                                @if (Context.Session.GetString("UserRole") == "Admin")
+                                {
+                                    <td class="text-end pe-4">
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pending Requests -->
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h5 mb-0 text-warning">
+                <i class="bi bi-hourglass-split me-1"></i> Requests
+            </h2>
+            <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3">
+                @pendingList.Count Waiting
+            </span>
+        </div>
+
+        <div class="panel table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Event</th>
+                        <th>Status</th>
+                        @if (Context.Session.GetString("UserRole") == "Admin")
+                        {
+                            <th class="text-end pe-4">Actions</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!pendingList.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                No pending requests right now.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in pendingList)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-medium">@item.Name</td>
+                                <td><a href="mailto:@item.Email">@item.Email</a></td>
+                                <td>@item.Contact</td>
+                                <td>@item.Event?.Title</td>
+                                <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                @if (Context.Session.GetString("UserRole") == "Admin")
+                                {
+                                    <td class="text-end pe-4">
+                                        <form asp-action="Accept" asp-route-id="@item.Id" method="post" class="d-inline me-1">
+                                            <button type="submit" class="btn btn-sm btn-success" title="Accept Request">
+                                                <i class="bi bi-check-lg"></i> Accept
+                                            </button>
+                                        </form>
+
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Reject">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>

@@ -1,0 +1,51 @@
+﻿@model Give_aid.Models.Gallery
+
+@{
+    ViewData["Title"] = "Edit Gallery Photo";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+}
+
+<div class="main-wrap">
+    <header class="topbar d-flex align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
+        <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+        <h1 class="h4 mb-0 me-auto">Edit Gallery Photo</h1>
+        <a asp-controller="Gallery" asp-action="Admin" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back to Gallery
+        </a>
+    </header>
+
+    <main class="p-3 p-lg-4">
+        <div class="panel p-4" style="max-width: 650px;">
+            <form asp-controller="Gallery" asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="EventId" class="form-label fw-medium">Select Event</label>
+                    <select asp-for="EventId" asp-items="ViewBag.Events" class="form-select">
+                        <option value="">-- Choose an Event --</option>
+                    </select>
+                    <span asp-validation-for="EventId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-medium d-block">Current Photo</label>
+                    <img src="@Model.Image" alt="Current Photo" class="rounded border" style="width: 150px; aspect-ratio: 1 / 1; object-fit: cover;" />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-medium">Change Photo (optional)</label>
+                    <input type="file" name="ImageFile" accept="image/*" class="form-control" />
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle me-1"></i> Update Photo
+                    </button>
+                    <a asp-controller="Gallery" asp-action="Admin" class="btn btn-light">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>

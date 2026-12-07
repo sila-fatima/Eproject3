@@ -1,0 +1,108 @@
+﻿@model List<Give_aid.Models.AboutUs>
+
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<section class="ftco-section">
+    <div class="container">
+        <div class="row d-flex mb-5">
+            <div class="col-md-5 d-flex ftco-animate">
+                <div class="img img-about align-self-stretch" style="background-image: url('@Url.Content("~/images/bg_3.jpg")'); width: 100%; min-height: 380px;"></div>
+            </div>
+            <div class="col-md-7 pl-md-5 ftco-animate">
+                @if (!Model.Any())
+                {
+                    <h2 class="mb-4">Welcome to Give-AID</h2>
+                    <p>Information about our mission, team, and achievements will appear here once added by the administrator.</p>
+                }
+                else
+                {
+                    var firstSection = Model.First();
+                    <h2 class="mb-4">@firstSection.Category</h2>
+                    <p style="white-space: pre-line;">@firstSection.Detail</p>
+                }
+            </div>
+        </div>
+
+        @if (Model.Count > 1)
+        {
+            <div class="row mt-4">
+                @foreach (var item in Model.Skip(1))
+                {
+                    <div class="col-md-6 mb-4 ftco-animate">
+                        <div class="p-4 bg-light rounded h-100">
+                            <h3 class="h4 mb-3">@item.Category</h3>
+                            <p class="mb-0" style="white-space: pre-line;">@item.Detail</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<section class="ftco-counter ftco-intro ftco-intro-2" id="section-counter">
+    <div class="container">
+        <div class="row no-gutters">
+            <div class="col-md-5 d-flex justify-content-center counter-wrap ftco-animate">
+                <div class="block-18 color-1 align-items-stretch">
+                    <div class="text">
+                        <span>Served Over</span>
+                        <strong class="number" data-number="1432805">0</strong>
+                        <span>Children in 190 countries in the world</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
+                <div class="block-18 color-2 align-items-stretch">
+                    <div class="text">
+                        <h3 class="mb-4">Donate Money</h3>
+                        <p>Support our ongoing welfare causes and help families in need.</p>
+                        <p><a asp-controller="Donation" asp-action="Create" class="btn btn-white px-3 py-2 mt-2">Donate Now</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
+                <div class="block-18 color-3 align-items-stretch">
+                    <div class="text">
+                        <h3 class="mb-4">Be a Volunteer</h3>
+                        <p>Join our community events and make a direct impact on the ground.</p>
+                        <p><a asp-controller="Help" asp-action="Create" class="btn btn-white px-3 py-2 mt-2">Be A Volunteer</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-8 heading-section ftco-animate text-center">
+                <h2 class="mb-3">Partners &amp; NGOs</h2>
+                <p>Collaborate with Give-AID to expand humanitarian outreach. Register your organization as an official partner or verified NGO.</p>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-5 mb-3 ftco-animate">
+                <div class="bg-white p-4 rounded shadow-sm text-center h-100 d-flex flex-column">
+                    <h3 class="h4 mb-3">Become a Partner</h3>
+                    <p class="text-muted mb-4">Sponsor causes, support community drives, and collaborate with our welfare network.</p>
+                    <div class="mt-auto">
+                        <a asp-controller="Partner" asp-action="Create" class="btn btn-primary py-2 px-4">Register as Partner</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5 mb-3 ftco-animate">
+                <div class="bg-white p-4 rounded shadow-sm text-center h-100 d-flex flex-column">
+                    <h3 class="h4 mb-3">Register an NGO</h3>
+                    <p class="text-muted mb-4">Submit your NGO details and verification documents to list campaigns with Give-AID.</p>
+                    <div class="mt-auto">
+                        <a asp-controller="NGO" asp-action="Create" class="btn btn-primary py-2 px-4">Register NGO</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
