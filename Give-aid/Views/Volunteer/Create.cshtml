@@ -1,56 +1,59 @@
 ﻿@using Microsoft.AspNetCore.Http
 @model Give_aid.Models.Volunteer
 
-
-<section class="ftco-section ftco-appointment mt-5" style="background-color: #f86f2d;">
+<section class="ftco-section-3 mt-5 mb-5 img"
+         style="background-image: url('/images/bg_4.jpg');">
     <div class="overlay"></div>
     <div class="container">
-        <h1 class="text-white mb-3">Become A Volunteer</h1>
-
-        <form asp-action="Create" asp-controller="Volunteer" method="post" class="volunter-form">
-            <div asp-validation-summary="ModelOnly" class="text-white mb-3"></div>
-            <input type="hidden" value="Pending" asp-for="Status" readonly />
-
-
-            <div class="form-group">
-                <input asp-for="Name" value="@Context.Session.GetString("UserName")" class="form-control" placeholder="Name" readonly />
-                <span asp-validation-for="Name" class="text-danger small"></span>
+        <div class="row d-md-flex">
+            <div class="col-md-6 d-flex ftco-animate">
+                <div class="img img-2 align-self-stretch"
+                     style="background-image: url('/images/bg_4.jpg');"></div>
             </div>
+            <div class="col-md-6 volunteer pl-md-5 ftco-animate">
+                <h3 class="mb-3">Become A Volunteer</h3>
+                <form asp-action="Create" asp-controller="Volunteer" method="post" class="volunter-form">
+                    <div asp-validation-summary="ModelOnly" class="text-white mb-3"></div>
+                    <input type="hidden" value="Pending" asp-for="Status" readonly />
 
+                    <div class="form-group">
+                        <input asp-for="Name" value="@Context.Session.GetString("UserName")" class="form-control" placeholder="Your Name" readonly />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
 
-            <div class="form-group">
-                <input asp-for="Email" type="email" value="@Context.Session.GetString("UserEmail")" class="form-control" placeholder="Email" readonly />
-                <span asp-validation-for="Email" class="text-danger small"></span>
+                    <div class="form-group">
+                        <input asp-for="Email" type="email" value="@Context.Session.GetString("UserEmail")" class="form-control" placeholder="Your Email" readonly />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input asp-for="Contact" type="tel" value="@Context.Session.GetString("Contact")" class="form-control" placeholder="Contact" readonly />
+                        <span asp-validation-for="Contact" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <select asp-for="Event_Id" asp-items="ViewBag.Events" class="form-control custom-welfare-select">
+                            <option value="">-- Select an Event to Volunteer --</option>
+                        </select>
+                        <span asp-validation-for="Event_Id" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group">
+                        @if (Context.Session.GetString("UserName") != null)
+                        {
+                            <button type="submit" class="btn btn-white py-3 px-5">
+                                Join as Volunteer
+                            </button>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Login", "User")" onclick="alert('Please login first');" class="btn btn-white py-3 px-5">
+                                Join as Volunteer
+                            </a>
+                        }
+                    </div>
+                </form>
             </div>
-
-
-            <div class="form-group">
-                <input asp-for="Contact" type="tel" value="@Context.Session.GetString("Contact")" class="form-control" placeholder="Contact" readonly />
-                <span asp-validation-for="Contact" class="text-danger small"></span>
-            </div>
-
-
-            <div class="form-group">
-                <select asp-for="Event_Id" asp-items="ViewBag.Events" class="form-control custom-welfare-select">
-                    <option value="">-- Select an Event to Volunteer --</option>
-                </select>
-                <span asp-validation-for="Event_Id" class="text-danger small"></span>
-            </div>
-
-            @if (Context.Session.GetString("UserName") != null)
-            {
-                <button type="submit" class="btn btn-white py-3 px-5">
-                    Join as Volunteer
-                </button>
-            }
-            else
-            {
-                <a href="@Url.Action("Login", "User")" onclick="alert('Please login first');"
-                   class="btn btn-white py-3 px-5">
-                    Join as Volunteer
-                </a>
-            }
-            
-        </form>
+        </div>
     </div>
 </section>

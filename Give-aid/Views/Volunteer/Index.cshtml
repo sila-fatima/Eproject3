@@ -122,18 +122,19 @@
                         {
                             <tr>
                                 <td class="ps-4 fw-medium">@item.Name</td>
-                                <td><a href="mailto:@item.Email">@item.Email</a></td>
+                                <td>@item.Email</td>
                                 <td>@item.Contact</td>
                                 <td>@item.Event?.Title</td>
                                 <td><span class="badge bg-warning text-dark">Pending</span></td>
                                 @if (Context.Session.GetString("UserRole") == "Admin")
                                 {
                                     <td class="text-end pe-4">
-                                        <form asp-action="Accept" asp-route-id="@item.Id" method="post" class="d-inline me-1">
-                                            <button type="submit" class="btn btn-sm btn-success" title="Accept Request">
-                                                <i class="bi bi-check-lg"></i> Accept
-                                            </button>
-                                        </form>
+                                        <a href="mailto:@item.Email?subject=@Uri.EscapeDataString("Your volunteer request has been accepted")"
+                                           onclick="fetch('@Url.Action("Accept", "Volunteer", new { id = item.Id })', { method: 'POST' }).then(() => setTimeout(() => location.reload(), 1500));"
+                                           class="btn btn-sm btn-success me-1"
+                                           title="Accept and send email">
+                                            <i class="bi bi-check-lg"></i> Accept
+                                        </a>
 
                                         <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
                                             <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Reject">

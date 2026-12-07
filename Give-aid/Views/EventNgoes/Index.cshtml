@@ -15,10 +15,18 @@
         }
         else
         {
-            <div class="row">
+            <!-- Filter buttons -->
+            <div class="text-center mb-4">
+                <button type="button" class="btn btn-light border border-dark btn-sm mx-1 mb-2 filter-btn active" data-filter="all">All Events</button>
+                <button type="button" class="btn btn-light border border-dark btn-sm mx-1 mb-2 filter-btn" data-filter="upcoming">Upcoming Events</button>
+            </div>
+
+            <div class="row" id="eventGrid">
                 @foreach (var item in Model)
                 {
-                    <div class="col-md-6 mb-4">
+                    var status = item.Date > DateTime.Now ? "upcoming" : "past";
+
+                    <div class="col-md-6 mb-4 event-item" data-status="@status">
                         <div class="p-4 shadow-sm rounded bg-white h-100">
 
                             <img src="@(string.IsNullOrEmpty(item.Image) ? "/images/event-1.jpg" : item.Image)"
@@ -58,6 +66,33 @@
                     </div>
                 }
             </div>
+
+            <div id="noEvents" class="text-center py-5" style="display: none;">
+                <h4>No upcoming events right now.</h4>
+            </div>
         }
     </div>
 </section>
+
+<script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.getAttribute('data-filter');
+            let visibleCount = 0;
+
+            document.querySelectorAll('.event-item').forEach(item => {
+                if (filter === 'all' || item.getAttribute('data-status') === filter) {
+                    item.style.display = '';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            document.getElementById('noEvents').style.display = visibleCount === 0 ? '' : 'none';
+        });
+    });
+</script>

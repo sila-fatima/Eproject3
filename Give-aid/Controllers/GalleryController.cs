@@ -32,7 +32,7 @@ namespace Give_aid.Controllers
             return View(photos);
         }
 
-        // ADMIN SIDE: GET /Gallery/Create
+        // ADMIN SIDE: GET /Gallery/Create  (shows the empty form)
         [HttpGet]
         public IActionResult Create()
         {
@@ -40,51 +40,59 @@ namespace Give_aid.Controllers
             return View();
         }
 
-        // ADMIN SIDE: POST /Gallery/Create
+        // ADMIN SIDE: POST /Gallery/Create  (saves MANY photos)
         [HttpPost]
-        public IActionResult Create(Gallery gallery, IFormFile? ImageFile)
+        public IActionResult Create(Gallery gallery, List<IFormFile> ImageFiles)
         {
-            if (ImageFile != null && ImageFile.Length > 0)
-            {
-                var uploadsFolder = Path.Combine(_env.WebRootPath, "images");
-                Directory.CreateDirectory(uploadsFolder);
-
-                var uniqueFileName = Guid.NewGuid().ToString() + "_" + ImageFile.FileName;
-                var filePath = Path.Combine(uploadsFolder, uniqueFileName);
-
-                using (var fileStream = new FileStream(filePath, FileMode.Create))
-                {
-                    ImageFile.CopyTo(fileStream);
-                }
-
-                gallery.Image = "/images/" + uniqueFileName;
-            }
-
             ModelState.Remove("Image");
             ModelState.Remove("Event");
 
-            if (!ModelState.IsValid || string.IsNullOrEmpty(gallery.Image) || gallery.EventId <= 0)
+            // keep only real files
+            var files = ImageFiles.Where(f => f != null && f.Length > 0).ToList();
+
+            if (files.Count == 0)
             {
-                if (string.IsNullOrEmpty(gallery.Image))
-                {
-                    ModelState.AddModelError("Image", "Please upload an image.");
-                }
-                if (gallery.EventId <= 0)
-                {
-                    ModelState.AddModelError("EventId", "Please select an event.");
-                }
+                ModelState.AddModelError("Image", "Please upload at least one image.");
+            }
+            if (gallery.EventId <= 0)
+            {
+                ModelState.AddModelError("EventId", "Please select an event.");
+            }
+
+            if (!ModelState.IsValid)
+            {
                 ViewBag.Events = new SelectList(_context.Events.ToList(), "Id", "Title", gallery.EventId);
                 return View(gallery);
             }
 
-            _context.Galleries.Add(gallery);
+            var uploadsFolder = Path.Combine(_env.WebRootPath, "images");
+            Directory.CreateDirectory(uploadsFolder);
+
+            // one new row in the table for each file
+            foreach (var file in files)
+            {
+                var uniqueFileName = Guid.NewGuid().ToString() + "_" + Path.GetFileName(file.FileName);
+                var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    file.CopyTo(fileStream);
+                }
+
+                _context.Galleries.Add(new Gallery
+                {
+                    EventId = gallery.EventId,
+                    Image = "/images/" + uniqueFileName
+                });
+            }
+
             _context.SaveChanges();
 
-            TempData["Success"] = "Gallery image added successfully!";
+            TempData["Success"] = files.Count + " photo(s) added successfully!";
             return RedirectToAction("Admin");
         }
 
-        // ADMIN SIDE: GET /Gallery/Edit/5
+        // ADMIN SIDE: GET /Gallery/Edit/5  (shows the form for ONE photo)
         [HttpGet]
         public IActionResult Edit(int id)
         {
@@ -99,7 +107,7 @@ namespace Give_aid.Controllers
             return View(gallery);
         }
 
-        // ADMIN SIDE: POST /Gallery/Edit
+        // ADMIN SIDE: POST /Gallery/Edit  (changes ONE photo)
         [HttpPost]
         public IActionResult Edit(Gallery gallery, IFormFile? ImageFile)
         {
@@ -120,12 +128,13 @@ namespace Give_aid.Controllers
 
             existing.EventId = gallery.EventId;
 
+            // only replace the picture if a new file was chosen
             if (ImageFile != null && ImageFile.Length > 0)
             {
                 var uploadsFolder = Path.Combine(_env.WebRootPath, "images");
                 Directory.CreateDirectory(uploadsFolder);
 
-                var uniqueFileName = Guid.NewGuid().ToString() + "_" + ImageFile.FileName;
+                var uniqueFileName = Guid.NewGuid().ToString() + "_" + Path.GetFileName(ImageFile.FileName);
                 var filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
@@ -137,6 +146,7 @@ namespace Give_aid.Controllers
             }
 
             _context.SaveChanges();
+
             TempData["Success"] = "Gallery image updated successfully!";
             return RedirectToAction("Admin");
         }

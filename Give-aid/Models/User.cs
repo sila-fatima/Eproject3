@@ -1,10 +1,14 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace Give_aid.Models
 {
+    [Index(nameof(Email), IsUnique = true)]
+    [Index(nameof(Contact), IsUnique = true)]
     public class User
     {
         [Key]
+       
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Please enter your full name.")]
@@ -17,6 +21,7 @@ namespace Give_aid.Models
 
         [Required(ErrorMessage = "Please enter your Contact.")]
         [MinLength(11)]
+
         public string Contact { get; set; }
 
         [Required]

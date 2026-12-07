@@ -12,10 +12,10 @@ namespace Give_aid.Models
         public string Company_Name { get; set; }
 
         [Required(ErrorMessage = "Please upload your document.")]
-        public string Document { get; set; } // Stores uploaded file path (e.g., "/uploads/partners/doc.pdf")
+        public string Document { get; set; } 
 
         [Required]
-        public string Status { get; set; } = "Pending"; // Defaults to "Pending" on submission
+        public string Status { get; set; } = "Pending"; 
 
     }
 }
