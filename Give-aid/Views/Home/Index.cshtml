@@ -3,11 +3,13 @@
 
 @{
     ViewData["Title"] = "Home Page";
+
     var causes = ViewBag.Causes as List<Give_aid.Models.Cause> ?? new List<Give_aid.Models.Cause>();
     var latestDonations = ViewBag.LatestDonations as List<Give_aid.Models.Donation> ?? new List<Give_aid.Models.Donation>();
     var galleryPhotos = ViewBag.GalleryPhotos as List<Give_aid.Models.Gallery> ?? new List<Give_aid.Models.Gallery>();
     var latestEvents = ViewBag.LatestEvents as List<Give_aid.Models.EventNgo> ?? new List<Give_aid.Models.EventNgo>();
-    long totalRaised = ViewBag.TotalRaised ?? 0;
+
+    long totalRaised = ViewBag.TotalRaised ?? 0L;
 }
 
 <section class="ftco-counter ftco-intro" id="section-counter">
@@ -17,7 +19,11 @@
                 <div class="block-18 color-1 align-items-stretch">
                     <div class="text">
                         <span>Total Funds Raised</span>
-                        <strong class="number" data-number="@(totalRaised > 0 ? totalRaised : 1432805)">0</strong>
+
+                        <strong class="number" data-number="@totalRaised">
+                            0
+                        </strong>
+
                         <span>Supporting communities across our welfare causes</span>
                     </div>
                 </div>
@@ -94,15 +100,40 @@
                         @foreach (var item in causes)
                         {
                             var raised = item.Donation?.Sum(d => d.Amount) ?? 0;
-                            <div class="item">
-                                <div class="cause-entry">
-                                    <a asp-controller="Donation" asp-action="Create" asp-route-causeId="@item.Id" class="img" style="background-image: url('@item.Image');"></a>
-                                    <div class="text p-3 p-md-4">
+                            <div class="item" style="height: 480px; display: flex;">
+                                <div class="cause-entry"
+                                     style="width: 100%; height: 100%; display: flex; flex-direction: column;">
+
+                                    <a asp-controller="Donation"
+                                       asp-action="Create"
+                                       asp-route-causeId="@item.Id"
+                                       class="img"
+                                       style="height: 220px; min-height: 220px; flex-shrink: 0; background-image: url('@item.Image'); background-size: cover; background-position: center;">
+                                    </a>
+
+                                    <div class="text p-3 p-md-4"
+                                         style="flex: 1; display: flex; flex-direction: column;">
+
                                         <h3>
-                                            <a asp-controller="Donation" asp-action="Create" asp-route-causeId="@item.Id">@item.Cause_Name</a>
+                                            <a asp-controller="Donation"
+                                               asp-action="Create"
+                                               asp-route-causeId="@item.Id">
+                                                @item.Cause_Name
+                                            </a>
                                         </h3>
-                                        <span class="fund-raised d-block mb-3"><b>Rs. @raised.ToString("N0")</b> raised</span>
-                                        <a asp-controller="Donation" asp-action="Create" asp-route-causeId="@item.Id" class="btn btn-primary btn-sm px-3 py-2">Donate Now</a>
+
+                                        <span class="fund-raised d-block mb-3">
+                                            <b>Rs. @raised.ToString("N0")</b> raised
+                                        </span>
+
+                                        <a asp-controller="Donation"
+                                           asp-action="Create"
+                                           asp-route-causeId="@item.Id"
+                                           class="btn btn-primary btn-sm px-3 py-2"
+                                           style="margin-top: auto; align-self: flex-start;">
+                                            Donate Now
+                                        </a>
+
                                     </div>
                                 </div>
                             </div>
@@ -112,7 +143,7 @@
             </div>
         }
         <div class="text-center mt-4">
-            <a asp-controller="Cause" asp-action="Index" class="btn btn-outline-primary px-4 py-2">View All Causes</a>
+            <a asp-controller="Cause" asp-action="Index" class="btn btn-outline-secondary px-4 py-2">View All Causes</a>
         </div>
     </div>
 </section>
@@ -121,36 +152,11 @@
     <div class="container">
         <div class="row justify-content-center mb-5 pb-3">
             <div class="col-md-7 heading-section ftco-animate text-center">
-                <h2 class="mb-4">Latest Donations</h2>
-                <p>Recent contributions from generous supporters across our community.</p>
+                <h2 class="mb-4">Latest Events</h2>
+                <p>Recent contributors from generous supporters across our community.</p>
             </div>
         </div>
-        @if (!latestDonations.Any())
-        {
-            <div class="text-center text-muted">No donations recorded yet. Be the first to contribute!</div>
-        }
-        else
-        {
-            <div class="row">
-                @foreach (var donation in latestDonations)
-                {
-                    <div class="col-lg-4 d-flex mb-sm-4 ftco-animate">
-                        <div class="staff w-100">
-                            <div class="d-flex mb-4">
-                                <div class="img" style="background-image: url('@Url.Content("~/images/person_1.jpg")');"></div>
-                                <div class="info ml-4">
-                                    <h3>@(donation.User?.Name ?? "Anonymous Donor")</h3>
-                                    <span class="position">@donation.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</span>
-                                    <div class="text">
-                                        <p>Donated <span>Rs. @donation.Amount.ToString("N0")</span> for <a asp-controller="Donation" asp-action="Create" asp-route-causeId="@donation.Cause_Id">@(donation.Cause?.Cause_Name ?? "a Cause")</a></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                }
-            </div>
-        }
+       
     </div>
 </section>
 
@@ -178,7 +184,7 @@
         <div class="container">
             <div class="row justify-content-center mb-5 pb-3">
                 <div class="col-md-7 heading-section ftco-animate text-center">
-                    <h2 class="mb-4">Our Latest Events</h2>
+                    <h2 class="mb-4">Our Upcomming Events</h2>
                 </div>
             </div>
             <div class="row">
@@ -203,59 +209,35 @@
             </div>
         </div>
     </section>
-}
 
-<section id="volunteer-section" class="ftco-section-3 mt-5 mb-5 img" style="background-image: url('@Url.Content("~/images/bg_4.jpg")');">
-    <div class="overlay"></div>
-    <div class="container">
-        <div class="row d-md-flex">
-            <div class="col-md-6 d-flex ftco-animate">
-                <div class="img img-2 align-self-stretch" style="background-image: url('@Url.Content("~/images/bg_4.jpg")'); min-height: 380px;"></div>
+    <section class="ftco-section bg-light">
+        <div class="container">
+            <div class="row justify-content-center mb-4">
+                <div class="col-md-8 heading-section ftco-animate text-center">
+                    <h2 class="mb-3">Partners &amp; NGOs</h2>
+                    <p>Collaborate with Give-AID to expand humanitarian outreach. Register your organization as an official partner or verified NGO.</p>
+                </div>
             </div>
-            <div class="col-md-6 volunteer pl-md-5 ftco-animate">
-                <h3 class="mb-3">Become A Volunteer</h3>
-                <form asp-action="Create" asp-controller="Volunteer" method="post" class="volunter-form">
-                    <div asp-validation-summary="ModelOnly" class="text-white mb-3"></div>
-                    <input type="hidden" value="Pending" asp-for="Status" readonly />
-
-                    <div class="form-group">
-                        <input asp-for="Name" value="@Context.Session.GetString("UserName")" class="form-control" placeholder="Your Name" readonly />
-                        <span asp-validation-for="Name" class="text-danger small"></span>
+            <div class="row justify-content-center">
+                <div class="col-md-5 mb-3 ftco-animate">
+                    <div class="bg-white p-4 rounded shadow-sm text-center h-100 d-flex flex-column">
+                        <h3 class="h4 mb-3">Become a Partner</h3>
+                        <p class="text-muted mb-4">Sponsor causes, support community drives, and collaborate with our welfare network.</p>
+                        <div class="mt-auto">
+                            <a asp-controller="Partner" asp-action="Create" class="btn btn-primary py-2 px-4">Register as Partner</a>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <input asp-for="Email" type="email" value="@Context.Session.GetString("UserEmail")" class="form-control" placeholder="Your Email" readonly />
-                        <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="col-md-5 mb-3 ftco-animate">
+                    <div class="bg-white p-4 rounded shadow-sm text-center h-100 d-flex flex-column">
+                        <h3 class="h4 mb-3">Register an NGO</h3>
+                        <p class="text-muted mb-4">Submit your NGO details and verification documents to list campaigns with Give-AID.</p>
+                        <div class="mt-auto">
+                            <a asp-controller="Ngo" asp-action="Create" class="btn btn-primary py-2 px-4">Register NGO</a>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <input asp-for="Contact" type="tel" value="@Context.Session.GetString("Contact")" class="form-control" placeholder="Contact" readonly />
-                        <span asp-validation-for="Contact" class="text-danger small"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <select asp-for="Event_Id" asp-items="ViewBag.Events" class="form-control custom-welfare-select">
-                            <option value="">-- Select an Event to Volunteer --</option>
-                        </select>
-                        <span asp-validation-for="Event_Id" class="text-danger small"></span>
-                    </div>
-
-                    <div class="form-group">
-                        @if (Context.Session.GetString("UserName") != null)
-                        {
-                            <button type="submit" class="btn btn-white py-3 px-5">
-                                Join as Volunteer
-                            </button>
-                        }
-                        else
-                        {
-                            <a href="@Url.Action("Login", "User")" onclick="alert('Please login first');" class="btn btn-white py-3 px-5">
-                                Join as Volunteer
-                            </a>
-                        }
-                    </div>
-                </form>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+}

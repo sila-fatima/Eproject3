@@ -62,7 +62,7 @@
                         <th>Payment Method</th>
                         <th>Account / Card</th>
                         <th>Date</th>
-                        <th class="text-end pe-4">Action</th>
+                        
                     </tr>
                 </thead>
                 <tbody>
@@ -86,6 +86,7 @@
                                 <td>@item.PaymentMethod</td>
                                 <td>@item.AccountOrCardNo</td>
                                 <td>@item.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td>
+                                @if (Context.Session.GetString("UserRole") == "Admin"){
                                 <td class="text-end pe-4">
                                     <form asp-controller="Donation" asp-action="Delete" method="post" onsubmit="return confirm('Delete this donation record?');">
                                         <input type="hidden" name="id" value="@item.Id" />
@@ -95,6 +96,7 @@
                                         </button>
                                     </form>
                                 </td>
+                                }
                             </tr>
                         }
                     }

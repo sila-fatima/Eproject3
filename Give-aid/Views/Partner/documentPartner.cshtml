@@ -1,0 +1,78 @@
+﻿```cshtml
+@model Give_aid.Models.Partner
+
+@{
+    ViewData["Title"] = "Partner Documents";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+
+    var files = new[]
+    {
+        new { Path = Model.Picture, Name = "Profile Picture" },
+        new { Path = Model.Nic, Name = "CNIC / NIC" },
+        new { Path = Model.Document, Name = "Income Certificate" }
+    };
+}
+
+<div class="container py-5">
+
+    <h3 class="text-center mb-4">@Model.Name - Documents</h3>
+
+    <div id="documentsSlider" class="carousel slide mx-auto"
+         data-bs-touch="true" data-bs-interval="false"
+         style="max-width:750px;">
+
+        <div class="carousel-inner">
+
+            @for (int i = 0; i < files.Length; i++)
+            {
+                var file = files[i];
+
+                <div class="carousel-item @(i == 0 ? "active" : "")">
+
+                    <h5 class="text-center mb-3">@file.Name</h5>
+
+                    <div class="bg-white shadow rounded p-3 text-center"
+                         style="height:500px;">
+
+                        @if (!string.IsNullOrEmpty(file.Path))
+                        {
+                            var extension = System.IO.Path.GetExtension(file.Path);
+
+                            if (extension.Equals(".pdf", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <iframe src="@Url.Content(file.Path)"
+                                        style="width:100%; height:100%; border:0;">
+                                </iframe>
+                            }
+                            else
+                            {
+                                <img src="@Url.Content(file.Path)"
+                                     style="max-width:100%; max-height:100%; object-fit:contain;" />
+                            }
+                        }
+
+                    </div>
+
+                    <p class="text-center mt-2 text-muted">
+                        @(i + 1) / 3
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+        <button class="carousel-control-prev" type="button"
+                data-bs-target="#documentsSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+                data-bs-target="#documentsSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+        </button>
+
+    </div>
+
+</div>
+```

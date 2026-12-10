@@ -200,6 +200,18 @@ namespace Give_aid.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Company_Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Company_Contact")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Company_Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("Company_Name")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -215,6 +227,15 @@ namespace Give_aid.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Company_Contact")
+                        .IsUnique();
+
+                    b.HasIndex("Company_Email")
+                        .IsUnique();
+
+                    b.HasIndex("Company_Name")
+                        .IsUnique();
+
                     b.ToTable("NGOs");
                 });
 
@@ -228,7 +249,7 @@ namespace Give_aid.Migrations
 
                     b.Property<string>("Contact")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
@@ -239,7 +260,7 @@ namespace Give_aid.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -259,6 +280,12 @@ namespace Give_aid.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Contact")
+                        .IsUnique();
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Partners");
                 });

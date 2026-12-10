@@ -1,0 +1,118 @@
+﻿```cshtml
+@model Give_aid.Models.Partner
+
+@{
+    ViewData["Title"] = "Become a Partner";
+}
+
+@if (TempData["SuccessMessageforpartner"] != null)
+{
+    <script>
+        alert('@TempData["SuccessMessageforpartner"]');
+    </script>
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-8">
+            <div class="card border-0" style="border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); overflow: hidden;">
+
+                <div class="p-4 text-white text-center" style="background: linear-gradient(135deg, #ff7e29, #ff5500);">
+                    <h3 class="fw-bold mb-1" style="letter-spacing: 0.5px;">Become a Partner</h3>
+                    <p class="mb-0 small" style="opacity: 0.92;">Submit your details and documents for verification</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5" style="background-color: #ffffff;">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="Status" value="Pending" />
+
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Full Name
+                            </label>
+                            <input asp-for="Name" class="form-control form-control-lg"
+                                   placeholder="e.g. Ali Khan"
+                                   style="border-radius: 10px; border: 1px solid #dee2e6; font-size: 0.95rem; padding: 12px 15px;" />
+                            <span asp-validation-for="Name" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Email" class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Email Address
+                            </label>
+                            <input asp-for="Email" type="email" class="form-control form-control-lg"
+                                   placeholder="e.g. ali.khan@example.com"
+                                   style="border-radius: 10px; border: 1px solid #dee2e6; font-size: 0.95rem; padding: 12px 15px;" />
+                            <span asp-validation-for="Email" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Contact" class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Contact Number
+                            </label>
+                            <input asp-for="Contact" type="tel" class="form-control form-control-lg"
+                                   placeholder="e.g. 03001234567"
+                                   style="border-radius: 10px; border: 1px solid #dee2e6; font-size: 0.95rem; padding: 12px 15px;" />
+                            <span asp-validation-for="Contact" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- Picture Upload -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Profile Picture
+                            </label>
+                            <div class="p-3 text-center" style="border: 2px dashed #cbd5e1; border-radius: 12px; background-color: #f8fafc;">
+                                <input type="file" name="pictureFile" accept="image/*" class="form-control"
+                                       style="border-radius: 8px; background-color: #ffffff;" />
+                                <small class="text-muted d-block mt-2" style="font-size: 0.8rem;">
+                                    Upload a clear photo (JPG, PNG, etc.)
+                                </small>
+                            </div>
+                            <span asp-validation-for="Picture" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                CNIC / NIC Copy
+                            </label>
+                            <div class="p-3 text-center" style="border: 2px dashed #cbd5e1; border-radius: 12px; background-color: #f8fafc;">
+                                <input type="file" name="nicFiles" accept="image/*" class="form-control"
+                                       style="border-radius: 8px; background-color: #ffffff;" />
+                                <small class="text-muted d-block mt-2" style="font-size: 0.8rem;">
+                                    Upload your CNIC scan or image
+                                </small>
+                            </div>
+                            <span asp-validation-for="Nic" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Income Certificate
+                            </label>
+                            <div class="p-3 text-center" style="border: 2px dashed #cbd5e1; border-radius: 12px; background-color: #f8fafc;">
+                                <input type="file" name="documentFiles" accept="image/*,.pdf" class="form-control"
+                                       style="border-radius: 8px; background-color: #ffffff;" />
+                                <small class="text-muted d-block mt-2" style="font-size: 0.8rem;">
+                                    Upload your Income Certificate (Image or Document)
+                                </small>
+                            </div>
+                            <span asp-validation-for="Document" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn text-white fw-semibold px-5 py-2"
+                                    style="background: linear-gradient(135deg, #ff7e29, #ff5500); border: none; border-radius: 8px; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(255, 85, 0, 0.3);">
+                                Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+```

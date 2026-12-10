@@ -32,7 +32,7 @@ namespace Give_aid.Controllers
 
             _context.Volunteers.Add(volunteer);
             _context.SaveChanges();
-            TempData["SuccessMessage"] = "Thank you for registering as a volunteer!";
+            TempData["SuccessMessagrForVol"] = "Thank you for registering as a volunteer!";
             return RedirectToAction("Index", "EventNgoes");
         }
 
@@ -60,7 +60,7 @@ namespace Give_aid.Controllers
         public async Task<IActionResult> Accept(int id)
         {
             var volunteer = await _context.Volunteers.FindAsync(id);
-            if (volunteer == null) return NotFound();
+            if (volunteer == null) { return NotFound(); }
 
             volunteer.Status = "Accepted";
             await _context.SaveChangesAsync();

@@ -100,7 +100,7 @@ namespace Give_aid.Controllers
             {
                 _context.Donations.Remove(donation);
                 _context.SaveChanges();
-                TempData["Success"] = "Donation deleted successfully.";
+                TempData["Successdlt"] = "Donation deleted successfully.";
             }
 
             return RedirectToAction("Admin", new { causeId });

@@ -16,11 +16,22 @@ public class EventNgoesController : Controller
 
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Events.ToListAsync());
-        }
+        var events = await _context.Events
+        .OrderByDescending(e => e.Date)
+        .ToListAsync();
+        ViewBag.AcceptedCount = await _context.Volunteers
+    .Where(v => v.Status == "Accepted")
+    .ToListAsync();
+
+        return View(events);
+    }
+
     public async Task<IActionResult> Admin()
     {
-        var events = await _context.Events.ToListAsync();
+        var events = await _context.Events
+            .OrderByDescending(e => e.Date)
+            .ToListAsync();
+
         return View(events);
     }
 

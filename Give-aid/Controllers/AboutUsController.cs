@@ -17,8 +17,11 @@ namespace Give_aid.Controllers
         public IActionResult Index()
         {
             var sections = _context.WebsiteInfo.ToList();
+            ViewBag.Partners = _context.Partners.Where(p => p.Status == "Accepted").ToList();
+            ViewBag.Ngos = _context.NGOs.Where(p => p.Status == "Accepted").ToList();
             return View(sections);
         }
+
 
         // ADMIN SIDE: GET /AboutUs/Admin
         [HttpGet]
@@ -47,7 +50,7 @@ namespace Give_aid.Controllers
             _context.WebsiteInfo.Add(aboutUs);
             _context.SaveChanges();
 
-            TempData["Success"] = "Section added successfully!";
+            TempData["Successabus"] = "Section added successfully!";
             return RedirectToAction("Admin");
         }
 
@@ -84,7 +87,7 @@ namespace Give_aid.Controllers
             existing.Detail = aboutUs.Detail;
             _context.SaveChanges();
 
-            TempData["Success"] = "Section updated successfully!";
+            TempData["SuccessAbus"] = "Section updated successfully!";
             return RedirectToAction("Admin");
         }
 
@@ -102,7 +105,7 @@ namespace Give_aid.Controllers
             _context.WebsiteInfo.Remove(section);
             _context.SaveChanges();
 
-            TempData["Success"] = "Section deleted successfully!";
+            TempData["Successabus"] = "Section deleted successfully!";
             return RedirectToAction("Admin");
         }
     }

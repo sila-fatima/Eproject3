@@ -1,0 +1,128 @@
+﻿@model Give_aid.Models.User
+
+@{
+    ViewData["Title"] = "Register Partner";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert('@TempData["Error"]');
+    </script>
+}
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        alert('@TempData["Success"]');
+    </script>
+}
+
+<div class="modal fade show" id="registerPartnerModal"
+     tabindex="-1" style="display:block; background:rgba(0,0,0,0.55);"
+     aria-modal="true" role="dialog">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0"
+             style="border-radius:16px; background:rgba(255,255,255,0.96); box-shadow:0 15px 45px rgba(0,0,0,0.2);">
+
+            <div class="modal-header border-0 pb-1 px-4 pt-4">
+                <div>
+                    <h4 class="fw-bold mb-1">Register Partner</h4>
+                    <p class="text-muted small mb-0">
+                        Complete the details to add this partner to your system.
+                    </p>
+                </div>
+
+                <a asp-action="Index" asp-controller="Partner"
+                   class="btn-close"></a>
+            </div>
+
+            <div class="modal-body px-4 py-4">
+
+                <form asp-action="Register"
+                      asp-controller="Admin"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="UserRole" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name"
+                               class="form-label fw-semibold">
+                            Full Name
+                        </label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="Enter partner name"
+                               style="border-radius:9px; padding:11px;" />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email"
+                               class="form-label fw-semibold">
+                            Email Address
+                        </label>
+
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="Enter email address"
+                               style="border-radius:9px; padding:11px;" />
+
+                        <span asp-validation-for="Email"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Contact"
+                               class="form-label fw-semibold">
+                            Contact Number
+                        </label>
+
+                        <input asp-for="Contact"
+                               type="tel"
+                               class="form-control"
+                               placeholder="Enter contact number"
+                               style="border-radius:9px; padding:11px;" />
+
+                        <span asp-validation-for="Contact"
+                              class="text-danger small"></span>
+                    </div>
+                    <input type="hidden" asp-for="Password" value="123456" />
+
+
+                    <div class="d-flex justify-content-end gap-2">
+
+ 
+
+                        <button type="submit"
+                                onclick="window.location.href='mailto:@Model.Email?subject=@Uri.EscapeDataString("Your registration request has been accepted")&body=@Uri.EscapeDataString($"Congratulations! You are now a partner of our firm. Your password is the same as your website account password (or 123456 if new). Log in to the Admin Dashboard here: {Url.Action("Login2", "Admin", null, Context.Request.Scheme)}")'"
+                                class="btn btn-success text-white px-4 fw-semibold"
+                                style="border:none; border-radius:8px;">
+                            <i class="bi bi-person-plus me-1"></i>
+                            Add Partner
+                        </button>
+
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

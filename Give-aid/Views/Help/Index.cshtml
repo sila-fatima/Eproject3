@@ -2,7 +2,10 @@
 @{
     ViewData["Title"] = "Dashboard-help";
     Layout = "~/Views/Shared/_layout2.cshtml";
+    var unansweredList = Model.Where(h => !h.IsAnswered).ToList();
+    var answeredList = Model.Where(h => h.IsAnswered).ToList();
 }
+
 @if (TempData["Error"] != null)
 {
     <script>
@@ -16,72 +19,157 @@
         alert('@TempData["Success"]');
     </script>
 }
+
 <div class="main-wrap">
     <header class="topbar d-flex align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
-        <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Open menu"><i class="bi bi-list"></i></button>
+        <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
         <h1 class="h4 mb-0 me-auto">Queries</h1>
-
-
     </header>
+
     <main class="p-3 p-lg-4">
-        <div class="panel table-responsive">
-            <table class="table table-hover align-middle">
+
+        <!-- Unanswered Queries (First) -->
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h5 mb-0 text-warning">
+                <i class="bi bi-hourglass-split me-1"></i> Needs Answer
+            </h2>
+            <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3">
+                @unansweredList.Count Waiting
+            </span>
+        </div>
+
+        <div class="panel table-responsive mb-5">
+            <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr>
                         <th class="ps-4">Name</th>
                         <th>Email</th>
                         <th>Contact</th>
                         <th>Question</th>
-                        
+                        @if (Context.Session.GetString("UserRole") == "Admin")
+                        {
+                            <th class="text-end pe-4">Actions</th>
+                        }
                     </tr>
-                    </thead>
+                </thead>
                 <tbody>
-                    @foreach (var items in Model)
+                    @if (!unansweredList.Any())
                     {
                         <tr>
-                            <td class="ps-4 fw-medium">@items.Name</td>
-                            <td>@items.Email</td>
-                            <td>@items.Contact</td>
-                            <td>@items.Message</td>
-                           @if (Context.Session.GetString("UserRole") == "Admin")
-{
-    <td class="text-end pe-3">
-        <div class="d-flex justify-content-end align-items-center gap-2">
+                            <td colspan="5" class="text-center text-muted py-4">
+                                No pending queries right now.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var items in unansweredList)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-medium">@items.Name</td>
+                                <td>@items.Email</td>
+                                <td>@items.Contact</td>
+                                <td>@items.Message</td>
+                                @if (Context.Session.GetString("UserRole") == "Admin")
+                                {
+                                    <td class="text-end pe-3">
+                                        <div class="d-flex justify-content-end align-items-center gap-2">
+                                            <a href="mailto:@items.Email"
+                                               onclick="fetch('/Help/MarkAnswered?id=@items.Id', { method: 'POST' }).then(() => setTimeout(() => location.reload(), 3000));"
+                                               class="btn btn-sm btn-success"
+                                               title="Send email">
+                                                Answer
+                                            </a>
 
-            @if (items.IsAnswered)
-            {
-                 <form asp-controller="Help" asp-action="Undo" method="post" class="m-0">
-                <input type="hidden" name="id" value="@items.Id" />
-                <button type="submit" class="btn btn-sm btn-secondary text-white">
-                   Answered/Answer Again
-                </button>
-            </form>
-            }
-             else
-             {
-                 <a href="mailto:@items.Email"
-                    onclick="fetch('/Help/MarkAnswered?id=@items.Id', { method: 'POST' }).then(() => setTimeout(() => location.reload(), 5000));"
-                    class="btn btn-sm btn-success"
-                    title="Send email">
-                     Answer
-                 </a>
-             }
-
-
-            <form asp-controller="Help" asp-action="Delete" method="post" class="m-0">
-                <input type="hidden" name="id" value="@items.Id" />
-                <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Delete">
-                    <i class="bi bi-trash"></i>
-                </button>
-            </form>
-        </div>
-    </td>
-}
-
-                        </tr>            
+                                            <form asp-controller="Help" asp-action="Delete" method="post" class="m-0">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@items.Id" />
+                                                <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Delete">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
                     }
                 </tbody>
             </table>
         </div>
+
+        <!-- Answered Queries (Second) -->
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h5 mb-0 text-success">
+                <i class="bi bi-check-circle-fill me-1"></i> Answered Queries
+            </h2>
+            <span class="badge bg-success-subtle text-success rounded-pill px-3">
+                @answeredList.Count Total
+            </span>
+        </div>
+
+        <div class="panel table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Question</th>
+                        @if (Context.Session.GetString("UserRole") == "Admin")
+                        {
+                            <th class="text-end pe-4">Actions</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!answeredList.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                No answered queries yet.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var items in answeredList)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-medium">@items.Name</td>
+                                <td>@items.Email</td>
+                                <td>@items.Contact</td>
+                                <td>@items.Message</td>
+                                @if (Context.Session.GetString("UserRole") == "Admin")
+                                {
+                                    <td class="text-end pe-3">
+                                        <div class="d-flex justify-content-end align-items-center gap-2">
+                                            <form asp-controller="Help" asp-action="Undo" method="post" class="m-0">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@items.Id" />
+                                                <button type="submit" class="btn btn-sm btn-secondary text-white">
+                                                    Answered/Answer Again
+                                                </button>
+                                            </form>
+
+                                            <form asp-controller="Help" asp-action="Delete" method="post" class="m-0">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@items.Id" />
+                                                <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Delete">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
     </main>
 </div>

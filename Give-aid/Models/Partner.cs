@@ -1,7 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace Give_aid.Models
 {
+    [Index(nameof(Email), IsUnique = true)]
+    [Index(nameof(Contact), IsUnique = true)]
     public class Partner
     {
         [Key]

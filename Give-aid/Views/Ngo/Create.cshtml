@@ -1,0 +1,99 @@
+﻿@model Give_aid.Models.NGO
+
+@{
+    ViewData["Title"] = "Add NGO";
+}
+
+@if (TempData["Successforngo"] != null)
+{
+    <script>
+        alert('@TempData["Successforngo"]');
+    </script>
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-8">
+            <div class="card border-0" style="border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); overflow: hidden;">
+
+                <div class="p-4 text-white text-center" style="background: linear-gradient(135deg, #ff7e29, #ff5500);">
+                    <h3 class="fw-bold mb-1" style="letter-spacing: 0.5px;">Register Your NGO</h3>
+                    <p class="mb-0 small" style="opacity: 0.92;">Submit your organization details for verification</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5" style="background-color: #ffffff;">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="Status" value="Pending" />
+
+                        <div class="mb-4">
+                            <label asp-for="Company_Name" class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Company / Organization Name
+                            </label>
+                            <input asp-for="Company_Name" class="form-control form-control-lg"
+                                   placeholder="e.g. Hope Foundation"
+                                   style="border-radius: 10px; border: 1px solid #dee2e6; font-size: 0.95rem; padding: 12px 15px;" />
+                            <span asp-validation-for="Company_Name" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Company_Email" class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Company / Organization Email
+                            </label>
+                            <input asp-for="Company_Email" type="email" class="form-control form-control-lg"
+                                   placeholder="e.g. contact@hopefoundation.org"
+                                   style="border-radius: 10px; border: 1px solid #dee2e6; font-size: 0.95rem; padding: 12px 15px;" />
+                            <span asp-validation-for="Company_Email" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Company_Contact" class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Company / Organization Number
+                            </label>
+                            <input asp-for="Company_Contact" type="tel" class="form-control form-control-lg"
+                                   placeholder="e.g. 03001234567"
+                                   style="border-radius: 10px; border: 1px solid #dee2e6; font-size: 0.95rem; padding: 12px 15px;" />
+                            <span asp-validation-for="Company_Contact" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Company_Address" class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Company / Organization Address
+                            </label>
+                            <input asp-for="Company_Address" class="form-control form-control-lg"
+                                   placeholder="e.g. Plot 12, Block 6, PECHS, Karachi"
+                                   style="border-radius: 10px; border: 1px solid #dee2e6; font-size: 0.95rem; padding: 12px 15px;" />
+                            <span asp-validation-for="Company_Address" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary" style="font-size: 0.9rem;">
+                                Registration Document (PDF Only)
+                            </label>
+                            <div class="p-3 text-center" style="border: 2px dashed #cbd5e1; border-radius: 12px; background-color: #f8fafc;">
+                                <input type="file" name="documentFile" class="form-control"
+                                       accept=".pdf,application/pdf"
+                                       style="border-radius: 8px; background-color: #ffffff;" />
+                                <small class="text-muted d-block mt-2" style="font-size: 0.8rem;">
+                                    Only official PDF files up to 10 MB are accepted
+                                </small>
+                            </div>
+                            <span asp-validation-for="Document" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn text-white fw-semibold px-5 py-2"
+                                    style="background: linear-gradient(135deg, #ff7e29, #ff5500); border: none; border-radius: 8px; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(255, 85, 0, 0.3);">
+                                Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+

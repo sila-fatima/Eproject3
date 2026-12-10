@@ -2,6 +2,17 @@
 
 @{
     ViewData["Title"] = "Events";
+    var acceptedVolunteers = (IEnumerable<Give_aid.Models.Volunteer>)ViewBag.AcceptedCount;
+}
+@{
+    ViewData["Title"] = "Events";
+}
+
+@if (TempData["SuccessMessagrForVol"] != null)
+{
+    <script>
+        alert('@TempData["SuccessMessagrForVol"]');
+    </script>
 }
 
 <section class="ftco-section bg-light py-4">
@@ -53,13 +64,16 @@
                             <div style="clear: both;"></div>
 
                             <div class="mt-4 d-flex justify-content-end">
-                                @if (item.Date > DateTime.Now && item.People > 0)
-                                {
-                                    <a asp-controller="Volunteer" asp-action="Create" asp-route-eventId="@item.Id"
-                                       class="btn btn-primary btn-sm px-4 py-2 font-weight-bold fw-bold shadow-sm">
-                                        Join Event <i class="ion-ios-arrow-forward ml-1 ms-1"></i>
-                                    </a>
-                                }
+                               
+                                <div class="mt-4 d-flex justify-content-end">
+                                    @if (item.Date > DateTime.Now && acceptedVolunteers.Count(v => v.Event_Id == item.Id) < item.People)
+                                    {
+                                        <a asp-controller="Volunteer" asp-action="Create" asp-route-eventId="@item.Id"
+                                           class="btn btn-primary btn-sm px-4 py-2 font-weight-bold fw-bold shadow-sm">
+                                            Join Event <i class="ion-ios-arrow-forward ml-1 ms-1"></i>
+                                        </a>
+                                    }
+                                </div>
                             </div>
 
                         </div>

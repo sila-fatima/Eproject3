@@ -1,0 +1,242 @@
+﻿@model IEnumerable<Give_aid.Models.Partner>
+
+@{
+    ViewData["Title"] = "Partners";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+
+    var acceptedList = Model.Where(p => p.Status == "Accepted").ToList();
+    var pendingList = Model.Where(p => p.Status == "Pending").ToList();
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert('@TempData["Error"]');
+    </script>
+}
+
+@if (TempData["Successdltforpartner"] != null)
+{
+    <script>
+        alert('@TempData["Successdltforpartner"]');
+    </script>
+}
+
+
+<div class="main-wrap">
+
+    <header class="topbar d-flex align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
+        <h1 class="h4 mb-0 me-auto">Registered Partners</h1>
+    </header>
+
+    <main class="p-3 p-lg-4">
+
+        <!-- Pending Partner Requests -->
+
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h5 mb-0 text-warning">
+                <i class="bi bi-hourglass-split me-1"></i> Pending Requests
+            </h2>
+
+            <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3">
+                @pendingList.Count Waiting
+            </span>
+        </div>
+
+        <div class="panel table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th class="ps-4">Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Date</th>
+                        @if (Context.Session.GetString("UserRole") == "Admin")
+                        {
+                            <th>Documents</th>            
+                        }
+                        <th>Status</th>
+
+                        @if (Context.Session.GetString("UserRole") == "Admin")
+                        {
+                            <th class="text-end pe-4">Actions</th>
+                        }
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (!pendingList.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                No pending partner requests right now.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in pendingList)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-medium">@item.Name</td>
+                                <td>@item.Email</td>
+                                <td>@item.Contact</td>
+                                <td>@item.Date.ToString("dd MMM yyyy")</td>
+                                @if (Context.Session.GetString("UserRole") == "Admin")
+                                {
+                                    <td>
+                                        <a asp-controller="Partner"
+                                        asp-action="DocumentPartner"
+                                        asp-route-id="@item.Id"
+                                        class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-folder2-open"></i> View Documents
+                                        </a>
+                                    </td>                    
+                                }
+
+                                <td>
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                </td>
+
+                                @if (Context.Session.GetString("UserRole") == "Admin")
+                                {
+                                    <td class="text-end pe-4">
+                                        <div class="d-flex justify-content-end gap-2">
+                                            <a asp-controller="Partner"
+                                               asp-action="Accept"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-success"
+                                               title="Accept partner">
+                                                <i class="bi bi-check-lg"></i> Accept
+                                            </a>
+
+
+
+
+                                            <form asp-controller="Partner" asp-action="Delete" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+
+                                                <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Reject">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- Accepted Partners -->
+
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h5 mb-0 text-success">
+                <i class="bi bi-check-circle-fill me-1"></i> Accepted Partners
+            </h2>
+
+            <span class="badge bg-success-subtle text-success rounded-pill px-3">
+                @acceptedList.Count Total
+            </span>
+        </div>
+
+        <div class="panel table-responsive mb-5">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th class="ps-4">Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Date</th>
+                        @if (Context.Session.GetString("UserRole") == "Admin")
+                        {
+                            <th>Documents</th>
+                        }
+                        <th>Status</th>
+
+                        @if (Context.Session.GetString("UserRole") == "Admin")
+                        {
+                            <th class="text-end pe-4">Action</th>
+                        }
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (!acceptedList.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                No accepted partners yet.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in acceptedList)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-medium">@item.Name</td>
+                                <td>@item.Email</td>
+                                <td>@item.Contact</td>
+                                <td>@item.Date.ToString("dd MMM yyyy")</td>
+                                @if (Context.Session.GetString("UserRole") == "Admin")
+                                {
+
+                                    <td>
+                                        <a asp-controller="Partner"
+                                        asp-action="DocumentPartner"
+                                        asp-route-id="@item.Id"
+                                        class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-folder2-open"></i> View Documents
+                                        </a>
+                                    </td>                    
+                                }
+                             
+
+                                <td>
+                                    <span class="badge bg-success">@item.Status</span>
+                                </td>
+
+                                @if (Context.Session.GetString("UserRole") == "Admin")
+                                {
+                                    <td class="text-end pe-4">
+                                        <div class="d-flex justify-content-end gap-2">
+
+                                            <a asp-controller="Partner"
+                                               asp-action="Edit"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-light text-primary"
+                                               aria-label="Edit"
+                                               title="Edit">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+
+                                            <form asp-controller="Partner" asp-action="Delete" method="post" class="d-inline">
+                                               
+                                                <input type="hidden" name="id" value="@item.Id" />
+
+                                                <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete" title="Delete">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </main>
+</div>

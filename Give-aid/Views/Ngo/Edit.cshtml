@@ -1,0 +1,85 @@
+﻿@model Give_aid.Models.NGO
+
+@{
+    ViewData["Title"] = "Edit NGO";
+    Layout = "~/Views/Shared/_layout2.cshtml";
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert('@TempData["Error"]');
+    </script>
+}
+
+<div class="main-wrap">
+    <header class="topbar d-flex align-items-center gap-3 px-3 px-lg-4 py-3 sticky-top">
+        <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+        <h1 class="h4 mb-0 me-auto">Edit NGO Details</h1>
+        <a asp-action="Index" asp-controller="Ngo" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back to NGOs
+        </a>
+    </header>
+
+    <main class="p-3 p-lg-4">
+        <div class="panel p-4 w-100">
+            <form asp-controller="Ngo" asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="Document" />
+                <input type="hidden" asp-for="Status" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Company_Name" class="form-label fw-medium">Company / Organization Name</label>
+                        <input asp-for="Company_Name" class="form-control" placeholder="e.g., Hope Foundation" />
+                        <span asp-validation-for="Company_Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Company_Email" class="form-label fw-medium">Company Email</label>
+                        <input asp-for="Company_Email" type="email" class="form-control" placeholder="e.g., contact@organization.org" />
+                        <span asp-validation-for="Company_Email" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Company_Contact" class="form-label fw-medium">Contact Number</label>
+                        <input asp-for="Company_Contact" type="tel" class="form-control" placeholder="e.g., 03001234567" />
+                        <span asp-validation-for="Company_Contact" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Company_Address" class="form-label fw-medium">Company Address</label>
+                        <input asp-for="Company_Address" class="form-control" placeholder="e.g., 123 Main St, City" />
+                        <span asp-validation-for="Company_Address" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model?.Document))
+                {
+                    <div class="mb-4">
+                        <label class="form-label fw-medium d-block">Uploaded Verification Document (Read-Only)</label>
+                        <a href="@Url.Content(Model.Document)" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-file-earmark-pdf me-1"></i> View Existing Document
+                        </a>
+                    </div>
+                }
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle me-1"></i> Update NGO
+                    </button>
+                    <a asp-action="Index" asp-controller="Ngo" class="btn btn-light">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+
