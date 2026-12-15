@@ -92,12 +92,14 @@
             <div class="col-lg-8">
                 <div class="panel p-4 h-100">
                     <h2 class="h5 mb-4">Donations by month (last 6 months)</h2>
-                    <div class="bars mb-4">
+                    <div class="bars mb-4" style="padding-top: 28px;">
                         @foreach (var month in monthlyStats)
                         {
-                            <div class="@(month.IsHighest ? "hi" : "")"
-                                 style="height:@(month.HeightPercent)%"
+                            <div style="height:@(month.HeightPercent)%; position: relative; background: #f59e0b;"
                                  title="Rs. @month.TotalAmount.ToString("N0")">
+                                <small style="position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600; color: #495057; white-space: nowrap;">
+                                    @(month.TotalAmount >= 1000 ? $"{month.TotalAmount / 1000.0:0.#}k" : month.TotalAmount.ToString("N0"))
+                                </small>
                                 <span>@month.MonthLabel</span>
                             </div>
                         }

@@ -17,8 +17,8 @@ namespace Give_aid.Controllers
         {
             // 1. Top 4 Stat Cards
             ViewBag.TotalRaised = _context.Donations.Sum(d => (long?)d.Amount) ?? 0;
-            ViewBag.PartnersCount = _context.Partners.Count();
-            ViewBag.InterestedCount = _context.Volunteers.Count() + _context.Helps.Count();
+            ViewBag.PartnersCount = _context.Partners.Count(p => p.Status == "Accepted");
+            ViewBag.InterestedCount = _context.Volunteers.Count(v => v.Status == "Pending");
             ViewBag.UpcomingEventsCount = _context.Events.Count(e => e.Date >= DateTime.Today);
 
             // 2. Last 6 Months Donations Bar Chart
@@ -56,36 +56,23 @@ namespace Give_aid.Controllers
             ViewBag.MonthlyStats = monthlyStats;
 
             // 3. Latest Sign-ups (Latest Volunteers + Users + Partners)
-            var latestUsers = _context.Users
-                .OrderByDescending(u => u.Id)
-                .Take(4)
-                .Select(u => new RecentSignupItem
-                {
-                    Name = u.Name,
-                    Category = u.UserRole == "Admin" ? "Admin Account" : "Registered User",
-                    Tag = "#" + u.Id
-                })
-                .ToList();
 
-            var latestVolunteers = _context.Volunteers
-                .OrderByDescending(v => v.Id)
-                .Take(4)
-                .Select(v => new RecentSignupItem
-                {
-                    Name = v.Name,
-                    Category = "Volunteering",
-                    Tag = v.Status
-                })
-                .ToList();
-
-            ViewBag.LatestSignups = latestVolunteers
-                .Concat(latestUsers)
-                .Take(5)
-                .ToList();
+            ViewBag.LatestSignups = _context.Users
+     .Where(u => u.UserRole == "User")
+     .OrderByDescending(u => u.Id)
+     .Take(5)
+     .Select(u => new RecentSignupItem
+     {
+         Name = u.Name,
+         Category = "Registered User",
+         Tag = "#" + u.Id
+     })
+     .ToList();
 
             return View();
         }
     }
+    
 
     public class MonthlyDonationStat
     {
