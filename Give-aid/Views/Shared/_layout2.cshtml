@@ -32,8 +32,12 @@
             <a class="nav-link" asp-controller="Cause" asp-action="Admin"><i class="bi bi-heart"></i> Donation causes</a>
             <a class="nav-link" asp-controller="Volunteer" asp-action="Index"><i class="bi bi-envelope-heart"></i> Interested people</a>
             <a class="nav-link" asp-controller="EventNgoes" asp-action="Admin"><i class="bi bi-calendar-event"></i> Events</a>
-            <a class="nav-link" asp-controller="User" asp-action="Userlist"><i class="bi bi-person"></i> Users</a>
+            @if (Context.Session.GetString("UserRole") == "Admin")
+                {
+                    <a class="nav-link" asp-controller="User" asp-action="Userlist"><i class="bi bi-person"></i> Users</a>                
+                
             <a class="nav-link" asp-controller="AboutUs" asp-action="Admin"><i class="bi bi-info-circle"></i> About Us</a>
+                }
             <a class="nav-link" asp-controller="Gallery" asp-action="Admin"><i class="bi bi-images"></i> Gallery</a>
             <a class="nav-link" asp-controller="Help" asp-action="Index"><i class="bi bi-question-circle"></i> Help center</a>
         </nav>
